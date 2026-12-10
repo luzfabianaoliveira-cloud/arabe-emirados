@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Árabe dos Emirados · Carlos Luz</title>
+<meta name="theme-color" content="#0F5C4D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-Regular-Latin1.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-Medium-Latin1.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-SemiBold-Latin1.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url(fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Naskh";src:url(fonts/NotoNaskhArabic.woff2) format("woff2");font-display:swap}
+:root{
+ --oasis:#1F4E3D;--oasis2:#2D6A54;--palm:#E4ECE7;--sadu:#A3302A;--date:#B9812A;--date-soft:#F6ECD9;
+ --bg:#EEF1EE;--card:#FFFFFF;--ink:#1C1F1D;--mut:#5A6560;--line:#D6DCD8;
+ --ok:#1E7A4C;--ok-soft:#E2F2E8;--bad:#B23A1E;--bad-soft:#F8E6E0;
+ --ar:"Plex Arabic","Noto Naskh Arabic",Tahoma,sans-serif;--nk:"Naskh","Noto Naskh Arabic",serif;
+ --ui:"Plex",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--date);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+.nk{font-family:var(--nk);direction:rtl}
+.tr{color:var(--oasis2);font-weight:500}
+.en{color:var(--mut);font-size:.88em;display:block}
+.en.inl{display:inline}
+.mut{color:var(--mut)}
+.sadu{height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Crect width='24' height='10' fill='%23A3302A'/%3E%3Cpath d='M0 10 6 3l6 7z' fill='%23F3EEE4'/%3E%3Cpath d='M12 0l6 7 6-7z' fill='%231C1F1D'/%3E%3Crect y='4.5' width='24' height='1' fill='%23B9812A'/%3E%3C/svg%3E") repeat-x;background-size:24px 10px}
+.top{position:sticky;top:0;z-index:20;background:var(--oasis);color:#fff}
+.top .in{max-width:720px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.2}
+.brand .logo{font-family:var(--nk);font-size:28px;line-height:1;color:#F3EEE4}
+.brand small{display:block;font-weight:400;color:#BFD3C9;font-size:12.5px}
+.sp{flex:1}
+.stat{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;font-weight:600;font-size:14px;color:#fff}
+.stat svg.i{width:18px;height:18px}
+.stat.fl svg{color:#F0A27A}.stat.xp svg{color:#E8C377}
+.stat.btnS{background:rgba(255,255,255,.12)}
+main{max-width:720px;margin:auto;padding:20px 16px 112px}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:19px;margin:28px 0 10px;font-weight:600}
+h3{font-size:16px;margin:0 0 4px;font-weight:600}
+p{max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;background:var(--oasis);color:#fff;min-height:48px}
+.btn:hover{background:var(--oasis2)}
+.btn.sec{background:#fff;color:var(--oasis);border:1.5px solid var(--oasis)}
+.btn.ghost{background:transparent;color:var(--oasis)}
+.btn.gold{background:var(--date);color:#fff}
+.btn.full{width:100%}
+.btn[disabled]{background:#C3CAC6;color:#fff;cursor:default}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--palm);color:var(--oasis)}
+.bar{height:6px;border-radius:99px;background:#DCE2DE;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--oasis2);border-radius:99px;transition:width .35s}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;font-size:12px;font-weight:500;color:var(--mut);position:relative}
+nav.tabs button svg.i{width:22px;height:22px}
+nav.tabs button.on{color:var(--oasis);font-weight:600}
+nav.tabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--sadu)}
+/* home next-lesson panel */
+.next{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.next .phrase{background:var(--oasis);color:#fff;padding:22px 20px 18px;position:relative}
+.next .phrase .ar{font-size:34px;line-height:1.5;display:block;text-align:right}
+.next .phrase .tr{color:#CFE3D9}
+.next .phrase .pt{color:#E9F1EC;font-size:14px}
+.next .body{padding:16px 20px 20px}
+.goal{display:flex;align-items:center;gap:12px;margin:12px 0 16px}
+.goal .bar{flex:1;height:8px}
+.goal .bar>i{background:var(--date)}
+.tip{border-left:3px solid var(--date);padding:4px 0 4px 14px;margin:18px 0}
+.short{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;width:100%}
+@media(max-width:520px){.g2.sh{grid-template-columns:1fr}}
+.short .ico{width:40px;height:40px;border-radius:10px;background:var(--palm);color:var(--oasis);display:grid;place-items:center;flex:none}
+.short b{display:block;font-weight:600}
+.short span{font-size:13.5px;color:var(--mut)}
+/* course path */
+.lvl{margin-top:30px}
+.lvl-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.lvl-h h2{margin:0}
+.path{position:relative;margin-top:12px}
+.path::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.unit{position:relative;display:flex;gap:14px;align-items:flex-start;padding:10px 0;text-align:left;width:100%}
+.unit .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:#fff;border:2px solid var(--line);color:var(--mut);flex:none;z-index:1}
+.unit.open .num{border-color:var(--oasis);color:var(--oasis)}
+.unit.done .num{background:var(--oasis);border-color:var(--oasis);color:#fff}
+.unit .box{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.unit.lock{opacity:.5;cursor:default}
+.unit.exam .num{border-color:var(--date);color:var(--date)}
+.steps{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.steps span{font-size:12px;padding:2px 8px;border-radius:6px;background:#EEF1EE;color:var(--mut);font-weight:500;display:inline-flex;align-items:center;gap:3px}
+.steps span.ok{background:var(--ok-soft);color:var(--ok)}
+.steps svg.i{width:13px;height:13px}
+/* lesson */
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.ov-top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:720px;width:100%;margin:auto}
+.x{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.ov-body{flex:1;overflow:auto;padding:6px 16px 20px;max-width:720px;width:100%;margin:auto}
+.ov-foot{border-top:1px solid var(--line);background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.ov-foot .in{max-width:720px;margin:auto}
+.fb{border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.fb.ok{background:var(--ok-soft);color:#14553A}
+.fb.bad{background:var(--bad-soft);color:#7E2914}
+.fb b{display:inline-flex;align-items:center;gap:6px}
+.q{font-size:19px;font-weight:600;margin:8px 0 14px;line-height:1.35}
+.big-ar{font-family:var(--ar);direction:rtl;font-size:44px;line-height:1.6;text-align:center}
+.huge-ar{font-family:var(--nk);font-size:108px;line-height:1.35;text-align:center}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:16px}
+.opt:hover{border-color:#B7C2BC}
+.opt .ar{font-size:24px}
+.opt.sel{border-color:var(--oasis);background:var(--palm)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.spk{width:46px;height:46px;border-radius:50%;background:var(--palm);color:var(--oasis);display:inline-grid;place-items:center;flex:none}
+.spk:hover{background:#D5E3DA}
+.spk.sm{width:36px;height:36px}.spk.sm svg.i{width:18px;height:18px}
+.spk.xl{width:84px;height:84px;background:var(--oasis);color:#fff}.spk.xl svg.i{width:34px;height:34px}
+.row{display:flex;align-items:center;gap:10px}
+.vcard{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.vcard .ar{font-size:26px;line-height:1.6}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.ex{display:flex;align-items:center;gap:10px;padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.forms div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 4px}
+.forms .nk{font-size:40px;line-height:1.55;display:block}
+.forms small{font-size:12px;color:var(--mut);font-weight:500}
+.dir{display:flex;align-items:center;gap:8px;color:var(--date);font-weight:600;font-size:13.5px}
+.bub{max-width:88%;padding:10px 14px;border-radius:14px;margin:8px 0;background:#fff;border:1px solid var(--line)}
+.bub.B{margin-left:auto;background:var(--palm);border-color:#C8D9CF}
+.bub .ar{font-size:23px;display:block;line-height:1.6}
+.who{font-size:12.5px;font-weight:600;color:var(--mut)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;min-height:58px;padding:8px;border-radius:12px}
+.ans{border:1.5px dashed #B7C2BC;background:#fff;margin-bottom:12px}
+.tile{font-family:var(--ar);font-size:23px;padding:5px 14px;border-radius:10px;background:#fff;border:1.5px solid var(--line)}
+.lgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:rtl}
+.lgrid button{background:#fff;border:1px solid var(--line);border-radius:10px;font-family:var(--nk);font-size:30px;padding:2px 0;line-height:1.55}
+.lgrid button.on{background:var(--oasis);border-color:var(--oasis);color:#fff}
+canvas.trace{width:100%;max-width:340px;aspect-ratio:1;background:#fff;border:1.5px solid var(--line);border-radius:14px;touch-action:none;display:block;margin:10px auto}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(20,32,27,.55);display:grid;place-items:center;padding:20px;overflow:auto}
+.modal>.card{max-width:420px;width:100%;animation:pop .3s ease-out}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.win{text-align:center}
+.win .badge{width:64px;height:64px;border-radius:50%;background:var(--date-soft);color:var(--date);display:grid;place-items:center;margin:4px auto 8px}
+.win .badge svg.i{width:32px;height:32px}
+.quote{background:var(--date-soft);border-radius:10px;padding:12px 14px;margin:14px 0;text-align:left}
+.quote b{display:block;color:#7A5214;font-size:13.5px;margin-bottom:2px}
+.kpi{padding:12px}
+.kpi b{display:block;font-size:24px;font-weight:600;color:var(--oasis)}
+.kpi span{font-size:13px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;background:var(--oasis2);border-radius:4px 4px 1px 1px;min-height:2px}
+.bars small{font-size:11px;color:var(--mut)}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+/* certificate */
+.cert{position:relative;background:#fff;padding:22px;aspect-ratio:1.414;display:flex;flex-direction:column}
+.cert .frame{flex:1;border:1px solid var(--date);padding:22px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;position:relative}
+.cert .sadu{position:absolute;left:0;right:0;height:12px}
+.cert .sadu.t{top:0}.cert .sadu.b{bottom:0}
+.cert .cal{font-family:var(--nk);font-size:30px;color:var(--oasis);line-height:1.3}
+.cert h1{font-size:22px;font-weight:500;color:var(--mut);margin:0}
+.cert .nm{font-size:36px;font-weight:600;color:var(--ink);margin:8px 0 2px}
+.cert .nm-ar{font-family:var(--nk);font-size:22px;color:var(--oasis)}
+.cert .txt{font-size:15px;max-width:52ch;margin:6px auto}
+.cert .sig{display:flex;justify-content:space-between;gap:30px;width:100%;max-width:480px;margin-top:18px;font-size:12.5px;color:var(--mut)}
+.cert .sig div{border-top:1px solid #9AA59F;padding-top:5px;flex:1}
+.cert .code{font-size:11px;color:var(--mut);margin-top:10px}
+.cert-lock{filter:grayscale(1);opacity:.45}
+input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sw{width:46px;height:28px;border-radius:99px;background:#C3CAC6;position:relative;flex:none}
+.sw.on{background:var(--oasis)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on::after{left:21px}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--date);color:#fff;display:grid;place-items:center;margin:18px auto 8px}
+.mic.rec{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(178,58,30,.15)}}
+.mic svg.i{width:34px;height:34px}
+.hint{font-size:13.5px;color:var(--mut)}
+.warn{display:flex;gap:8px;align-items:flex-start;background:var(--bad-soft);color:#7E2914;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+@media(min-width:620px){.big-ar{font-size:52px}}
+@media print{
+ body *{visibility:hidden}
+ #printArea,#printArea *{visibility:visible}
+ #printArea{position:fixed;inset:0;margin:0}
+ #printArea .cert{width:100%;height:100%;aspect-ratio:auto}
+ #printArea .cert .cal{font-size:46px} #printArea .cert h1{font-size:28px} #printArea .cert .nm{font-size:60px} #printArea .cert .txt{font-size:19px} #printArea .cert .hint{font-size:15px} #printArea .cert .sig{font-size:15px;max-width:640px}
+ @page{size:A4 landscape;margin:6mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="sadu"></div><div class="in">
+ <div class="brand"><div class="logo">ع</div><div>Árabe dos Emirados<small id="hdrName">Carlos Luz</small></div></div>
+ <div class="sp"></div>
+ <span class="stat fl" title="Dias seguidos de estudo" id="hdrStreakW"></span>
+ <span class="stat xp" title="Pontos de experiência" id="hdrXpW"></span>
+ <button class="stat btnS" id="hdrSpeed" title="Velocidade da voz"></button>
+</div></header>
+<main id="view"></main>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<div id="ov"></div>
+<div id="modal"></div>
+<div id="printArea" style="display:none"></div>
+
+<script>
+/* Conteúdo do curso — Árabe dos Emirados (khaleeji) para falantes de português.
+   Formato de palavra/frase: [árabe, transliteração, português, inglês]
+   Transliteração: 3 = ع  ·  7 = ح  ·  kh = خ  ·  gh = غ  ·  2 = ء (pausa)  ·  dh = ذ  ·  th = ث  ·  ch = ك (no Golfo, às vezes)  ·  g = ق (no Golfo) */
+
+const LETTERS = [
+ {c:"ا",n:"alif",t:"a / aa",s:"“a” longo, como em “pá”. Também serve de apoio para a hamza (أ إ).",j:0,w:["أب","ab","pai","father"]},
+ {c:"ب",n:"baa",t:"b",s:"“b” como em “bola”. 1 ponto embaixo.",j:1,w:["باب","baab","porta","door"]},
+ {c:"ت",n:"taa",t:"t",s:"“t” como em “tatu”. 2 pontos em cima.",j:1,w:["تمر","tamr","tâmara","date (fruit)"]},
+ {c:"ث",n:"thaa",t:"th",s:"“th” do inglês “think” (língua entre os dentes). 3 pontos em cima.",j:1,w:["ثلاثة","thalaatha","três","three"]},
+ {c:"ج",n:"jiim",t:"j / y",s:"“dj” como em “Djalma”. Nos Emirados muitas vezes vira “y” (دجاج → diyaay).",j:1,w:["جمل","jamal","camelo","camel"]},
+ {c:"ح",n:"7aa",t:"7",s:"“h” forte e soprado do fundo da garganta, como se embaçasse um vidro.",j:1,w:["حليب","7aliib","leite","milk"]},
+ {c:"خ",n:"khaa",t:"kh",s:"“rr” raspado, como o “r” carioca de “carro” ou o “j” espanhol.",j:1,w:["خبز","khubz","pão","bread"]},
+ {c:"د",n:"daal",t:"d",s:"“d” como em “dado”. NÃO liga com a letra seguinte.",j:0,w:["دار","daar","casa","house"]},
+ {c:"ذ",n:"dhaal",t:"dh",s:"“th” do inglês “this”. 1 ponto em cima. NÃO liga com a seguinte.",j:0,w:["ذهب","dhahab","ouro","gold"]},
+ {c:"ر",n:"raa",t:"r",s:"“r” vibrado, como em “caro”. NÃO liga com a seguinte.",j:0,w:["رمل","ramil","areia","sand"]},
+ {c:"ز",n:"zaay",t:"z",s:"“z” como em “zebra”. NÃO liga com a seguinte.",j:0,w:["زيت","zeet","óleo / azeite","oil"]},
+ {c:"س",n:"siin",t:"s",s:"“s” como em “sapo”.",j:1,w:["سمك","simach","peixe","fish"]},
+ {c:"ش",n:"shiin",t:"sh",s:"“x/ch” como em “chá”. 3 pontos em cima.",j:1,w:["شاي","chaay / shaay","chá","tea"]},
+ {c:"ص",n:"saad",t:"S",s:"“s” grosso (enfático): boca mais aberta, língua baixa.",j:1,w:["صباح","Sabaa7","manhã","morning"]},
+ {c:"ض",n:"Daad",t:"D",s:"“d” grosso (enfático). Letra famosa: o árabe é “a língua do Daad”.",j:1,w:["ضيف","Deef","convidado","guest"]},
+ {c:"ط",n:"Taa",t:"T",s:"“t” grosso (enfático).",j:1,w:["طيارة","Tayyaara","avião","plane"]},
+ {c:"ظ",n:"DHaa",t:"DH",s:"“dh” grosso (enfático). 1 ponto em cima.",j:1,w:["ظهر","DHuhr","meio-dia","noon"]},
+ {c:"ع",n:"3ayn",t:"3",s:"Som da garganta que não existe em português: aperte a garganta como num “ah” engasgado.",j:1,w:["عين","3ayn","olho","eye"]},
+ {c:"غ",n:"ghayn",t:"gh",s:"“r” francês (gargarejo suave). 1 ponto em cima.",j:1,w:["غالي","ghaali","caro","expensive"]},
+ {c:"ف",n:"faa",t:"f",s:"“f” como em “faca”. 1 ponto em cima.",j:1,w:["فلوس","fluus","dinheiro","money"]},
+ {c:"ق",n:"qaaf",t:"q / g",s:"“k” bem do fundo da garganta. Nos Emirados quase sempre vira “g” (قهوة → gahwa).",j:1,w:["قهوة","gahwa","café","coffee"]},
+ {c:"ك",n:"kaaf",t:"k / ch",s:"“k” como em “casa”. No Golfo às vezes vira “ch” (سمك → simach).",j:1,w:["كتاب","kitaab","livro","book"]},
+ {c:"ل",n:"laam",t:"l",s:"“l” como em “lua”. Com alif forma لا (laa = não).",j:1,w:["ليمون","leemuun","limão","lemon"]},
+ {c:"م",n:"miim",t:"m",s:"“m” como em “mão”.",j:1,w:["ماي","maay","água","water"]},
+ {c:"ن",n:"nuun",t:"n",s:"“n” como em “nó”. Curiosidade: نور (nuur) = LUZ!",j:1,w:["نور","nuur","luz","light"]},
+ {c:"ه",n:"haa",t:"h",s:"“h” aspirado como no inglês “hello”.",j:1,w:["هدية","hadiyya","presente","gift"]},
+ {c:"و",n:"waaw",t:"w / uu / oo",s:"“w” ou “u” longo. NÃO liga com a seguinte.",j:0,w:["ورد","ward","rosas","roses"]},
+ {c:"ي",n:"yaa",t:"y / ii / ee",s:"“y” ou “i” longo. 2 pontos embaixo.",j:1,w:["يد","yad","mão","hand"]}
+];
+
+/* Grupos de letras seguindo a ordem do livro de alfabetização (formas parecidas juntas) */
+const LETTER_GROUPS = [
+ {id:"a1",title:"ا ب ت ث",idx:[0,1,2,3],tip:"Mesma base “barquinho”: só muda o número e a posição dos pontos."},
+ {id:"a2",title:"ج ح خ",idx:[4,5,6],tip:"Mesma forma: ponto dentro (ج), sem ponto (ح), ponto em cima (خ)."},
+ {id:"a3",title:"د ذ ر ز",idx:[7,8,9,10],tip:"Atenção ⚠️: estas NÃO se ligam à letra seguinte."},
+ {id:"a4",title:"س ش ص ض",idx:[11,12,13,14],tip:"Dentinhos (س ش) e barriguinha (ص ض)."},
+ {id:"a5",title:"ط ظ ع غ",idx:[15,16,17,18],tip:"ط/ظ têm um “mastro”. ع/غ mudam muito de forma no meio da palavra."},
+ {id:"a6",title:"ف ق ك ل",idx:[19,20,21,22],tip:"ف tem 1 ponto, ق tem 2. ك tem um “risquinho” dentro."},
+ {id:"a7",title:"م ن ه و ي",idx:[23,24,25,26,27],tip:"ه muda bastante: هـ no início, ـهـ no meio, ـه no fim."}
+];
+
+const TRANSLIT_KEY = [
+ ["3","ع","som da garganta (sem equivalente)"],["7","ح","h forte soprado"],["kh","خ","r raspado (carro)"],
+ ["gh","غ","r francês"],["2","ء","pausa curta na garganta"],["th","ث","th de think"],["dh","ذ","th de this"],
+ ["S D T DH","ص ض ط ظ","versões “grossas” de s, d, t, dh"],["aa ii uu","ا ي و","vogais longas: estique o som"],
+ ["g","ق","nos Emirados o ق soa como g"],["ch","ك","no Golfo o ك às vezes soa como tch"]
+];
+
+/* ---------- NÍVEIS ---------- */
+const LEVELS = [
+ {id:"L0",name:"Alfabeto e Escrita",en:"Alphabet & Writing",tag:"Do zero",color:"#0F6B5C",
+  desc:"Como o árabe se escreve: da direita para a esquerda, as 28 letras e as 4 formas de cada uma (isolada, início, meio e fim). Baseado no livro de alfabetização."},
+ {id:"L1",name:"Básico",en:"Beginner",tag:"A1–A2",color:"#1B7F6B",
+  desc:"Conversas do dia a dia em árabe dos Emirados: apresentar-se, rotina, comida, lugares, tempo livre, planos e família. Segue a sequência da apostila do nível básico."},
+ {id:"L2",name:"Intermediário",en:"Intermediate",tag:"B1",color:"#B8860B",
+  desc:"Comunicação oral do livro “تواصل” (Dar Zayed, Emirados): família, casa, hobbies, mercado, restaurante e hospital — em diálogos khaleeji."},
+ {id:"L3",name:"Avançado",en:"Advanced",tag:"B2",color:"#7A4E9E",
+  desc:"Contar o que aconteceu, planejar, trabalho, viagem, opinião e emoções, telefone e emergências, e ler placas em árabe formal."}
+];
+
+/* Lições especiais do nível 0 (além dos grupos de letras) */
+const L0_INTRO = {id:"a0",level:"L0",title:"Como o árabe funciona",en:"How Arabic works",
+ goal:"Entender a direção da escrita e a lógica das 4 formas.",
+ notes:[
+  ["Da direita para a esquerda","O árabe começa no lado DIREITO da página e vai para a esquerda. Os livros abrem “de trás para frente”. Atenção: os números continuam da esquerda para a direita (ex.: ٢٠٢٦ = 2026).",[["مرحبا","mar7aba","Olá","Hello"]]],
+  ["As letras se ligam","Não existe letra de forma separada como no português. As letras de uma palavra se ligam como na letra cursiva. Por isso cada letra tem até 4 formas: ISOLADA (sozinha), INICIAL (começa a palavra), MEDIAL (no meio) e FINAL (no fim).",[["ب ← بـ ـبـ ـب","baa","isolada · inicial · medial · final","isolated · initial · medial · final"]]],
+  ["6 letras que não ligam para a frente","ا د ذ ر ز و só se ligam à letra ANTERIOR, nunca à seguinte. Depois delas a próxima letra começa “de novo” na forma inicial. Ex.: ورد (ward) = و | ر | د — nenhuma se liga!",[["ورد","ward","rosas","roses"],["دار","daar","casa","house"]]],
+  ["Sem maiúsculas, quase sem vogais","Não há maiúsculas. As vogais curtas (a, i, u) são sinais pequenos em cima ou embaixo (harakat) e quase nunca aparecem escritos — por isso o app sempre mostra a transliteração.",[["كَتَبَ","kataba","ele escreveu","he wrote"]]],
+  ["Árabe dos Emirados","Vamos falar como se fala nos Emirados (khaleeji). Exemplos: قهوة se escreve com ق mas soa “gahwa”; دجاج (frango) soa “diyaay”. A escrita é a mesma do árabe padrão; a pronúncia do dia a dia muda.",[["قهوة","gahwa","café","coffee"],["شو","shu","o quê?","what?"]]]
+ ]};
+
+const L0_HARAKAT = {id:"a8",level:"L0",title:"Vogais curtas e sinais",en:"Short vowels & marks",
+ goal:"Ler as vogais curtas (harakat), sukuun, shadda e tanwiin.",
+ notes:[
+  ["َ fatha = a","Risquinho EM CIMA da letra: som “a”. بَ = ba",[["بَ","ba","ba","ba"],["كَتَبَ","kataba","escreveu","wrote"]]],
+  ["ِ kasra = i","Risquinho EMBAIXO: som “i”. بِ = bi",[["بِ","bi","bi","bi"],["بِنت","bint","menina / filha","girl / daughter"]]],
+  ["ُ damma = u","“Vírgula” em cima: som “u”. بُ = bu",[["بُ","bu","bu","bu"],["خُبز","khubz","pão","bread"]]],
+  ["ْ sukuun = sem vogal","Bolinha em cima: a letra não tem vogal. بْ = b",[["بَيْت","bayt","casa","house"]]],
+  ["ّ shadda = letra dobrada","“w” pequeno em cima: pronuncie a letra duas vezes, com força.",[["حَمَّام","7ammaam","banheiro","bathroom"],["سيّارة","sayyaara","carro","car"]]],
+  ["ً tanwiin = an","Dois risquinhos: acrescenta “n” no final. Comum em expressões.",[["شُكْراً","shukran","obrigado","thank you"],["أهلاً","ahlan","olá","hi"]]]
+ ]};
+
+const L0_SPECIAL = {id:"a9",level:"L0",title:"ة · ى · ء · ال",en:"Special letters & “al-”",
+ goal:"Reconhecer as letras especiais e o artigo ال (o/a).",
+ notes:[
+  ["ة taa marbuuTa","Aparece só no FIM da palavra e quase sempre indica feminino. Soa “a” (ou “at” quando liga com a próxima palavra).",[["سيّارة","sayyaara","carro","car"],["مدرسة","madrasa","escola","school"]]],
+  ["ى alif maqSuura","Parece um ي sem pontos, sempre no fim. Soa “a”.",[["مستشفى","mustashfa","hospital","hospital"],["على","3ala","sobre / em","on"]]],
+  ["ء hamza","Uma pausa curta na garganta (como no “uh-oh”). Pode ficar sozinha ou em cima/embaixo de ا و ي: أ إ ؤ ئ.",[["أنا","ana","eu","I"],["ماء","maa2","água (formal)","water (formal)"]]],
+  ["ال = o / a / os / as","O artigo definido é ال (al), grudado na palavra. Não muda com gênero nem número.",[["البيت","il-bayt","a casa","the house"],["السوق","is-suug","o mercado","the market"]]],
+  ["Letras solares e lunares","Com 14 letras “solares” (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) o L de “al” some e a letra dobra: الشمس = ash-shams. Com as “lunares” o L é falado: القمر = al-gamar.",[["الشمس","ish-shams","o sol","the sun"],["القمر","il-gamar","a lua","the moon"]]],
+  ["لا laam-alif","Quando ل vem antes de ا, as duas viram um símbolo só: لا. Significa “não”.",[["لا","la","não","no"],["سلام","salaam","paz","peace"]]]
+ ]};
+
+/* ---------- NÍVEL 1 · BÁSICO (sequência da apostila) ---------- */
+const UNITS = [
+{id:"b1",level:"L1",title:"Apresentações",en:"Introductions",src:"Apostila básica · Unidade 1",
+ goal:"Cumprimentar, dizer seu nome, de onde é e o que faz.",
+ vocab:[
+  ["السلام عليكم","is-salaamu 3alaykum","a paz esteja com vocês (cumprimento)","peace be upon you"],
+  ["وعليكم السلام","wa 3alaykum is-salaam","e com vocês a paz (resposta)","and upon you peace"],
+  ["مرحبا","mar7aba","olá","hello"],
+  ["هلا","hala","oi (informal)","hi"],
+  ["صباح الخير","Sabaa7 il-khayr","bom dia","good morning"],
+  ["صباح النور","Sabaa7 in-nuur","bom dia (resposta)","good morning (reply)"],
+  ["مساء الخير","masaa2 il-khayr","boa tarde / boa noite","good evening"],
+  ["شحالك؟","sh7aalak?","como você está? (a um homem)","how are you? (to a man)"],
+  ["بخير، الحمد لله","b-khayr, il-7amdu lillah","bem, graças a Deus","fine, thank God"],
+  ["شو اسمك؟","shu ismak?","qual é o seu nome?","what's your name?"],
+  ["اسمي كارلوس","ismi Carlos","meu nome é Carlos","my name is Carlos"],
+  ["من وين إنت؟","min wayn inta?","de onde você é?","where are you from?"],
+  ["أنا من البرازيل","ana min il-baraaziil","eu sou do Brasil","I'm from Brazil"],
+  ["برازيلي","baraaziili","brasileiro","Brazilian"],
+  ["تشرفنا","tsharrafna","prazer em conhecer","nice to meet you"],
+  ["شكراً","shukran","obrigado","thank you"],
+  ["العفو","il-3afu","de nada","you're welcome"],
+  ["مع السلامة","ma3a is-salaama","tchau","goodbye"],
+  ["في أمان الله","fi amaan illah","vá com Deus (despedida)","goodbye (in God's care)"]
+ ],
+ notes:[
+  ["Pronomes pessoais","No árabe dos Emirados:",[["أنا","ana","eu","I"],["إنت","inta","você (homem)","you (m)"],["إنتي","inti","você (mulher)","you (f)"],["هو","huwa","ele","he"],["هي","hiya","ela","she"],["إحنا","i7na","nós","we"],["إنتو","intu","vocês","you (pl)"],["هم","hum","eles / elas","they"]]],
+  ["Não existe “ser/estar” no presente","Basta juntar as palavras: أنا كارلوس = ana Carlos = “eu (sou) Carlos”.",[["أنا برازيلي","ana baraaziili","eu sou brasileiro","I am Brazilian"],["هي مدرّسة","hiya mudarrisa","ela é professora","she is a teacher"]]],
+  ["Masculino e feminino","O feminino normalmente ganha ـة (-a) no fim: مدرّس → مدرّسة.",[["مهندس","muhandis","engenheiro","engineer"],["مهندسة","muhandisa","engenheira","engineer (f)"]]],
+  ["“Meu”, “seu”, “dele”","Sufixos grudados no substantivo: اسمي (meu nome), اسمك (seu nome, a homem), اسمج (seu nome, a mulher — típico dos Emirados), اسمه (nome dele), اسمها (nome dela).",[["اسمه","ismah","o nome dele","his name"],["اسمها","ismaha","o nome dela","her name"]]],
+  ["Números 0–10","Os algarismos árabes orientais aparecem em placas e preços.",[["٠ صفر","Sifir","0","0"],["١ واحد","waa7id","1","1"],["٢ اثنين","ithnayn","2","2"],["٣ ثلاثة","thalaatha","3","3"],["٤ أربعة","arba3a","4","4"],["٥ خمسة","khamsa","5","5"],["٦ ستة","sitta","6","6"],["٧ سبعة","sab3a","7","7"],["٨ ثمانية","thamaanya","8","8"],["٩ تسعة","tis3a","9","9"],["١٠ عشرة","3ashara","10","10"]]]
+ ],
+ dlg:[
+  ["A","السلام عليكم.","is-salaamu 3alaykum.","A paz esteja com você.","Peace be upon you."],
+  ["B","وعليكم السلام. شحالك؟","wa 3alaykum is-salaam. sh7aalak?","E com você a paz. Como vai?","And upon you peace. How are you?"],
+  ["A","بخير، الحمد لله. شو اسمك؟","b-khayr, il-7amdu lillah. shu ismak?","Bem, graças a Deus. Qual é o seu nome?","Fine, thank God. What's your name?"],
+  ["B","اسمي كارلوس. وإنت؟","ismi Carlos. w inta?","Meu nome é Carlos. E você?","My name is Carlos. And you?"],
+  ["A","أنا خالد. من وين إنت يا كارلوس؟","ana Khaalid. min wayn inta ya Carlos?","Eu sou Khalid. De onde você é, Carlos?","I'm Khalid. Where are you from, Carlos?"],
+  ["B","أنا من البرازيل، وساكن في العين.","ana min il-baraaziil, w saakin fi il-3ayn.","Sou do Brasil e moro em Al Ain.","I'm from Brazil and I live in Al Ain."],
+  ["A","حياك الله! تشرفنا.","7ayyaak allah! tsharrafna.","Seja bem-vindo! Prazer.","Welcome! Nice to meet you."],
+  ["B","الشرف لي. مع السلامة.","ish-sharaf li. ma3a is-salaama.","O prazer é meu. Tchau.","The pleasure is mine. Goodbye."]
+ ],
+ quiz:[
+  ["Alguém diz «السلام عليكم». O que você responde?",["وعليكم السلام","صباح الخير","مع السلامة","شكراً"],0,"A resposta fixa de «is-salaamu 3alaykum» é «wa 3alaykum is-salaam»."],
+  ["Como dizer “eu sou brasileiro”?",["أنا برازيلي","اسمي برازيلي","من وين برازيلي","أنا من برازيلي"],0,"Não existe verbo “ser” no presente: só «ana baraaziili»."],
+  ["«اسمها» significa…",["o nome dela","o nome dele","meu nome","seu nome"],0,"O sufixo ـها (-ha) = dela."],
+  ["Qual número é «٧»?",["7","6","8","2"],0,"٧ = sab3a = 7. Dica: parece um V."]
+ ]},
+
+{id:"b2",level:"L1",title:"A rotina",en:"Daily routine",src:"Apostila básica · Unidade 2",
+ goal:"Perguntar e dizer as horas e falar da sua rotina.",
+ vocab:[
+  ["كم الساعة؟","kam is-saa3a?","que horas são?","what time is it?"],
+  ["الساعة سبعة","is-saa3a sab3a","são sete horas","it's seven o'clock"],
+  ["ونص","w nuSS","e meia","and a half"],
+  ["وربع","w rub3","e quinze","a quarter past"],
+  ["إلا ربع","illa rub3","quinze para","a quarter to"],
+  ["أقعد من النوم","ag3ad min in-noom","eu acordo","I wake up"],
+  ["أتريّق","atrayyag","eu tomo café da manhã","I have breakfast"],
+  ["أداوم","adaawim","eu trabalho (meu expediente)","I go to work / my shift"],
+  ["أتغدى","atghadda","eu almoço","I have lunch"],
+  ["أتعشى","at3ashsha","eu janto","I have dinner"],
+  ["أرقد","argid","eu durmo","I sleep"],
+  ["أدرس","adris","eu estudo","I study"],
+  ["كل يوم","kill yoom","todo dia","every day"],
+  ["الصبح","iS-SubH","de manhã","in the morning"],
+  ["بالليل","bil-leel","à noite","at night"],
+  ["الحين","il7iin","agora","now"],
+  ["بعدين","ba3dayn","depois","later"],
+  ["وايد","waayid","muito","a lot / very"],
+  ["إيه","ee","sim","yes"],
+  ["لا","la","não","no"]
+ ],
+ notes:[
+  ["Presente com “eu”: prefixo a-","No khaleeji o verbo no presente com “eu” começa com أ (a-): أدرس (adris) = eu estudo; أداوم (adaawim) = eu trabalho.",[["أنا أدرس عربي","ana adris 3arabi","eu estudo árabe","I study Arabic"]]],
+  ["Negação: ما","Para negar um verbo use ما (ma) antes: ما أداوم يوم السبت = não trabalho no sábado.",[["ما أرقد بدري","ma argid badri","não durmo cedo","I don't sleep early"]]],
+  ["Perguntar a hora","كم الساعة؟ = que horas são? / الساعة كم …؟ = a que horas…?",[["الساعة كم تداوم؟","is-saa3a kam tdaawim?","a que horas você trabalha?","what time do you start work?"]]]
+ ],
+ dlg:[
+  ["A","صباح الخير يا كارلوس!","Sabaa7 il-khayr ya Carlos!","Bom dia, Carlos!","Good morning, Carlos!"],
+  ["B","صباح النور!","Sabaa7 in-nuur!","Bom dia!","Good morning!"],
+  ["A","الساعة كم تقعد من النوم؟","is-saa3a kam tig3ad min in-noom?","A que horas você acorda?","What time do you wake up?"],
+  ["B","أقعد الساعة ستة الصبح.","ag3ad is-saa3a sitta iS-SubH.","Acordo às seis da manhã.","I wake up at six in the morning."],
+  ["A","بدري وايد! والساعة كم تداوم؟","badri waayid! w is-saa3a kam tdaawim?","Muito cedo! E a que horas você trabalha?","Very early! And what time do you start work?"],
+  ["B","أداوم الساعة ثمانية ونص.","adaawim is-saa3a thamaanya w nuSS.","Começo às oito e meia.","I start at half past eight."],
+  ["A","وشو تسوي بعد الدوام؟","w shu tsawwi ba3d id-dawaam?","E o que você faz depois do trabalho?","And what do you do after work?"],
+  ["B","أدرس عربي شوي وأرقد بدري.","adris 3arabi shway w argid badri.","Estudo um pouco de árabe e durmo cedo.","I study some Arabic and sleep early."]
+ ],
+ quiz:[
+  ["«الساعة سبعة ونص» é…",["7:30","7:15","6:45","7:00"],0,"«w nuSS» = e meia → 7:30."],
+  ["Como negar «أداوم»?",["ما أداوم","لا أداوم مب","مب أداوم","أداوم ما"],0,"Verbos são negados com ما antes: «ma adaawim»."],
+  ["«شو تسوي؟» quer dizer…",["o que você faz?","onde você mora?","como você está?","quanto custa?"],0,"شو = o quê; تسوي = você faz."]
+ ]},
+
+{id:"b3",level:"L1",title:"Comidas e bebidas",en:"Food & drinks",src:"Apostila básica · Unidade 3",
+ goal:"Pedir comida e bebida, dizer do que gosta e usar “este/esta”.",
+ vocab:[
+  ["قهوة","gahwa","café","coffee"],["شاي","chaay","chá","tea"],["ماي","maay","água","water"],
+  ["حليب","7aliib","leite","milk"],["عصير","3aSiir","suco","juice"],["خبز","khubz","pão","bread"],
+  ["عيش","3eesh","arroz (nos Emirados)","rice (in the UAE)"],["دياي","diyaay","frango","chicken"],
+  ["لحم","la7am","carne","meat"],["سمك","simach","peixe","fish"],["خضار","khaDaar","legumes","vegetables"],
+  ["فواكه","fawaakih","frutas","fruits"],["سكر","shakar / sukkar","açúcar","sugar"],
+  ["أبا / أبغي","aba / abghi","eu quero","I want"],["أحب","a7ibb","eu gosto / amo","I like / love"],
+  ["ريوق","rayuug","café da manhã","breakfast"],["غدا","ghada","almoço","lunch"],["عشا","3asha","jantar","dinner"],
+  ["لو سمحت","law sama7t","por favor (pedindo)","excuse me / please"],["تفضل","tfaDDal","aqui está / fique à vontade","here you go"],
+  ["لذيذ","ladhiidh","delicioso","delicious"],["يوعان","yuu3aan","com fome","hungry"],["عطشان","3aTshaan","com sede","thirsty"]
+ ],
+ notes:[
+  ["“Ele” no presente: prefixo y-","Com هو o verbo começa com ي (y-): يشرب (yishrab) = ele bebe; ياكل (yaakil) = ele come.",[["هو يشرب قهوة","huwa yishrab gahwa","ele bebe café","he drinks coffee"]]],
+  ["Este, esta, estes","هذا (haadha) masculino · هذي (haadhi) feminino · هذيل (haadheel) plural.",[["هذا كتابي","haadha kitaabi","este é meu livro","this is my book"],["هذي قهوتي","haadhi gahwati","este é meu café","this is my coffee"]]],
+  ["Querer e gostar","أبا / أبغي + coisa = eu quero. أحب + coisa = eu gosto.",[["أبا ماي، لو سمحت","aba maay, law sama7t","quero água, por favor","I want water, please"]]]
+ ],
+ dlg:[
+  ["A","هلا والله! شو تبا تشرب؟","hala walla! shu tiba tishrab?","Olá! O que você quer beber?","Hi! What would you like to drink?"],
+  ["B","أبا قهوة بدون شكر، لو سمحت.","aba gahwa biduun shakar, law sama7t.","Quero um café sem açúcar, por favor.","A coffee without sugar, please."],
+  ["A","زين. وتبا تاكل شي؟","zeen. w tiba taakil shay?","Certo. E quer comer alguma coisa?","OK. Would you like something to eat?"],
+  ["B","إيه، أبا عيش ودياي.","ee, aba 3eesh w diyaay.","Sim, quero arroz com frango.","Yes, I want rice and chicken."],
+  ["A","شي ثاني؟","shay thaani?","Mais alguma coisa?","Anything else?"],
+  ["B","لا، مشكور. الحساب، لو سمحت.","la, mashkuur. il-7isaab, law sama7t.","Não, obrigado. A conta, por favor.","No, thanks. The bill, please."],
+  ["A","خمسة وثلاثين درهم.","khamsa w thalaathiin dirham.","Trinta e cinco dirhams.","Thirty-five dirhams."],
+  ["B","تفضل.","tfaDDal.","Aqui está.","Here you go."]
+ ],
+ quiz:[
+  ["Nos Emirados, «عيش» significa…",["arroz","pão","vida","frango"],0,"No Egito عيش é pão, mas no Golfo é ARROZ. Pão = خبز (khubz)."],
+  ["Como se fala «قهوة» nos Emirados?",["gahwa","qahwa","ahwa","kahwa"],0,"No khaleeji o ق soa como g: gahwa."],
+  ["«هذي» é usado para…",["feminino","masculino","plural","pergunta"],0,"هذا = masculino, هذي = feminino, هذيل = plural."]
+ ]},
+
+{id:"b4",level:"L1",title:"Lugares e transporte",en:"Places & transport",src:"Apostila básica · Unidade 4",
+ goal:"Perguntar onde fica algo, dar direções e falar como você se desloca.",
+ vocab:[
+  ["وين؟","wayn?","onde?","where?"],["البيت","il-bayt","a casa","home"],["الدوام","id-dawaam","o trabalho","work"],
+  ["المول","il-mool","o shopping","the mall"],["السوق","is-suug","o mercado","the market"],["البنك","il-bank","o banco","the bank"],
+  ["المدرسة","il-madrasa","a escola","the school"],["المستشفى","il-mustashfa","o hospital","the hospital"],
+  ["المطار","il-maTaar","o aeroporto","the airport"],["الصيدلية","iS-Saydaliyya","a farmácia","the pharmacy"],
+  ["بالسيارة","bis-sayyaara","de carro","by car"],["بالتاكسي","bit-taksi","de táxi","by taxi"],["بالباص","bil-baaS","de ônibus","by bus"],
+  ["مشي","mashi","a pé","on foot"],["قريب","giriib","perto","near"],["بعيد","ba3iid","longe","far"],
+  ["يمين","yimiin","direita","right"],["يسار","yisaar","esquerda","left"],["سيدا","seeda","em frente / reto","straight ahead"],
+  ["هني","hni","aqui","here"],["هناك","hnaak","lá","there"],["إشارة","ishaara","semáforo","traffic light"],["دوّار","dawwaar","rotatória","roundabout"]
+ ],
+ notes:[
+  ["“Ela” no presente: prefixo t-","Com هي o verbo começa com ت (t-): تروح (truu7) = ela vai.",[["هي تروح الدوام بالباص","hiya truu7 id-dawaam bil-baaS","ela vai ao trabalho de ônibus","she goes to work by bus"]]],
+  ["Dias da semana","Saturday → Friday:",[["السبت","is-sabt","sábado","Saturday"],["الأحد","il-a7ad","domingo","Sunday"],["الاثنين","il-ithnayn","segunda","Monday"],["الثلاثاء","ith-thalaatha","terça","Tuesday"],["الأربعاء","il-arba3a","quarta","Wednesday"],["الخميس","il-khamiis","quinta","Thursday"],["الجمعة","il-jum3a","sexta","Friday"]]],
+  ["Dica de trânsito nos Emirados","Direções costumam usar rotatórias (دوّار) e semáforos (إشارة): “seeda, ba3dayn yimiin 3ind id-dawwaar”.",[["عند الدوّار","3ind id-dawwaar","na rotatória","at the roundabout"]]]
+ ],
+ dlg:[
+  ["A","لو سمحت، وين الصيدلية؟","law sama7t, wayn iS-Saydaliyya?","Com licença, onde fica a farmácia?","Excuse me, where is the pharmacy?"],
+  ["B","سيدا، وبعدين يمين عند الإشارة.","seeda, w ba3dayn yimiin 3ind il-ishaara.","Siga reto e depois à direita no semáforo.","Go straight, then right at the traffic light."],
+  ["A","قريبة ولا بعيدة؟","giriiba walla ba3iida?","É perto ou longe?","Is it near or far?"],
+  ["B","قريبة، خمس دقايق مشي.","giriiba, khams dagaayig mashi.","Perto, cinco minutos a pé.","Close, five minutes on foot."],
+  ["A","مشكور وايد!","mashkuur waayid!","Muito obrigado!","Thanks a lot!"],
+  ["B","العفو. الله يحفظك.","il-3afu. allah yi7faDHak.","De nada. Deus te proteja.","You're welcome. God keep you."]
+ ],
+ quiz:[
+  ["«يسار» é…",["esquerda","direita","em frente","perto"],0,"يمين = direita, يسار = esquerda, سيدا = em frente."],
+  ["Complete: هي ___ الدوام (ela vai ao trabalho)",["تروح","أروح","يروح","نروح"],0,"Com هي (ela) o prefixo é ت: truu7."],
+  ["«دوّار» é muito usado nos Emirados e significa…",["rotatória","semáforo","rua","carro"],0,"دوّار (dawwaar) = rotatória."]
+ ]},
+
+{id:"b5",level:"L1",title:"Tempo livre e perguntas",en:"Free time & questions",src:"Apostila básica · Unidade 5",
+ goal:"Falar de hobbies, fazer perguntas e fazer compras simples.",
+ vocab:[
+  ["متى؟","mata?","quando?","when?"],["ليش؟","leesh?","por quê?","why?"],["كيف؟","kayf?","como?","how?"],
+  ["منو؟","minu?","quem?","who?"],["أي؟","ay?","qual?","which?"],["بكم؟","b-kam?","quanto custa?","how much?"],
+  ["كم مرة؟","kam marra?","quantas vezes?","how many times?"],["الوقت الفاضي","il-wagt il-faaDi","o tempo livre","free time"],
+  ["ألعب","al3ab","eu jogo / treino","I play"],["كورة","kuura","futebol / bola","football"],["رياضة","riyaaDa","esporte","sport"],
+  ["جوجيتسو","jiu-jitsu","jiu-jitsu","jiu-jitsu"],["أطالع","aTaali3","eu assisto","I watch"],["أفلام","aflaam","filmes","movies"],
+  ["أقرا","agra","eu leio","I read"],["أسافر","asaafir","eu viajo","I travel"],["البحر","il-ba7ar","a praia / o mar","the sea / beach"],
+  ["ربيع","rabii3","amigo (nos Emirados)","friend (UAE)"],["غالي","ghaali","caro","expensive"],["رخيص","rakhiiS","barato","cheap"]
+ ],
+ notes:[
+  ["“Você” no presente: prefixo t-","Com إنت: تلعب (til3ab) = você joga. Com إنتي acrescente -iin: تلعبين (til3abiin).",[["إنت تلعب رياضة؟","inta til3ab riyaaDa?","você pratica esporte?","do you play sports?"],["إنتي تلعبين رياضة؟","inti til3abiin riyaaDa?","você (mulher) pratica esporte?","do you (f) play sports?"]]],
+  ["Palavras de pergunta","Vão no começo ou no fim da frase: وين تسكن؟ / تسكن وين؟ (onde você mora?).",[["متى ترجع؟","mata tirja3?","quando você volta?","when do you come back?"]]]
+ ],
+ dlg:[
+  ["A","شو تسوي في الوقت الفاضي؟","shu tsawwi fi il-wagt il-faaDi?","O que você faz no tempo livre?","What do you do in your free time?"],
+  ["B","ألعب جوجيتسو وأطالع أفلام.","al3ab jiu-jitsu w aTaali3 aflaam.","Treino jiu-jitsu e assisto filmes.","I do jiu-jitsu and watch movies."],
+  ["A","كم مرة في الأسبوع تلعب؟","kam marra fi il-usbuu3 til3ab?","Quantas vezes por semana você treina?","How many times a week do you train?"],
+  ["B","ثلاث مرات. وإنت؟","thalaath marraat. w inta?","Três vezes. E você?","Three times. And you?"],
+  ["A","أنا أحب أسافر وأروح البحر.","ana a7ibb asaafir w aruu7 il-ba7ar.","Eu gosto de viajar e de ir à praia.","I like to travel and go to the beach."],
+  ["B","حلو! متى بتسافر؟","7ilu! mata bitsaafir?","Que legal! Quando você vai viajar?","Nice! When will you travel?"],
+  ["A","في الإجازة إن شاء الله.","fi il-ijaaza inshaallah.","Nas férias, se Deus quiser.","On holiday, God willing."]
+ ],
+ quiz:[
+  ["«ربيع» nos Emirados quer dizer…",["amigo","primavera","irmão","vizinho"],0,"No árabe padrão ربيع é primavera; no khaleeji é amigo."],
+  ["Qual pergunta significa “quanto custa?”",["بكم؟","كم مرة؟","متى؟","منو؟"],0,"بكم (b-kam) = quanto custa."],
+  ["Para uma mulher: “você joga?”",["تلعبين؟","تلعب؟","يلعب؟","ألعب؟"],0,"Com إنتي acrescenta -iin: til3abiin."]
+ ]},
+
+{id:"b6",level:"L1",title:"Presente e futuro",en:"Present & future",src:"Apostila básica · Unidade 6",
+ goal:"Falar de planos com “vou…” e de obrigações.",
+ vocab:[
+  ["باجر","baachir","amanhã","tomorrow"],["عقب باجر","3ugub baachir","depois de amanhã","the day after tomorrow"],
+  ["الأسبوع الياي","il-usbuu3 il-yaay","semana que vem","next week"],["الشهر الياي","ish-shahar il-yaay","mês que vem","next month"],
+  ["السنة الياية","is-sana il-yaaya","ano que vem","next year"],["لازم","laazim","tem que / precisa","must"],
+  ["محتاج","mi7taaj","preciso","I need"],["ممكن","mumkin","pode / possível","can / maybe"],["إن شاء الله","inshaallah","se Deus quiser","God willing"],
+  ["أخوي","akhuuy","meu irmão","my brother"],["أختي","ukhti","minha irmã","my sister"],["زوجتي","zawjti","minha esposa","my wife"],
+  ["عيالي","3iyaali","meus filhos","my children"],["بنتي","binti","minha filha","my daughter"],["ولدي","wildi","meu filho","my son"],
+  ["مافي مشكلة","maafi mushkila","sem problema","no problem"],["أكيد","akiid","com certeza","sure"],["مفاجأة","mufaaja2a","surpresa","surprise"]
+ ],
+ notes:[
+  ["Futuro com بـ (ba-)","No khaleeji o futuro é feito com بـ antes do verbo: بروح (baruu7) = vou ir; بنسافر (bnsaafir) = vamos viajar.",[["باجر بروح الدوام","baachir baruu7 id-dawaam","amanhã vou ao trabalho","tomorrow I'll go to work"]]],
+  ["“Nós” no presente: prefixo n-","Com إحنا: نسافر (nsaafir) = viajamos; نروح (nruu7) = vamos.",[["إحنا نحب البحر","i7na n7ibb il-ba7ar","nós gostamos da praia","we love the beach"]]],
+  ["Obrigação com لازم","لازم + verbo = tem que: لازم أدرس (laazim adris) = tenho que estudar.",[["لازم أرقد بدري","laazim argid badri","tenho que dormir cedo","I have to sleep early"]]]
+ ],
+ dlg:[
+  ["A","شو بتسوي باجر؟","shu bitsawwi baachir?","O que você vai fazer amanhã?","What will you do tomorrow?"],
+  ["B","الصبح بروح الدوام، وبالليل بنتعشى برا.","iS-SubH baruu7 id-dawaam, w bil-leel bnit3ashsha barra.","De manhã vou trabalhar e à noite vamos jantar fora.","In the morning I'll go to work, and at night we'll eat out."],
+  ["A","حلو! والأسبوع الياي؟","7ilu! w il-usbuu3 il-yaay?","Legal! E semana que vem?","Nice! And next week?"],
+  ["B","إحنا بنسافر دبي مع العيال.","i7na bnsaafir dbayy ma3a il-3iyaal.","Nós vamos viajar para Dubai com as crianças.","We'll travel to Dubai with the kids."],
+  ["A","ممكن أييي وياكم؟","mumkin ayi wiyyaakum?","Posso ir com vocês?","Can I come with you?"],
+  ["B","أكيد! مافي مشكلة.","akiid! maafi mushkila.","Claro! Sem problema.","Of course! No problem."]
+ ],
+ quiz:[
+  ["«باجر» significa…",["amanhã","ontem","hoje","agora"],0,"باجر (baachir) = amanhã. Ontem = أمس."],
+  ["Como dizer “vou ao trabalho” (futuro)?",["بروح الدوام","أروح الدوام أمس","ما أروح","روحت الدوام"],0,"Futuro = بـ + verbo: baruu7."],
+  ["«لازم أدرس» quer dizer…",["tenho que estudar","eu estudei","não estudo","posso estudar"],0,"لازم = tem que."]
+ ]},
+
+{id:"b7",level:"L1",title:"Vocês, eles e sentimentos",en:"You (pl), they & feelings",src:"Apostila básica · Unidade 7",
+ goal:"Conjugar com “vocês” e “eles” e dizer como se sente.",
+ vocab:[
+  ["مستانس","mistaanis","feliz / curtindo","happy"],["فرحان","far7aan","alegre","glad"],["زعلان","za3laan","chateado","upset"],
+  ["تعبان","ta3baan","cansado","tired"],["مشغول","mashghuul","ocupado","busy"],["زين","zeen","bem / bom","good / fine"],
+  ["مب زين","mub zeen","não está bom","not good"],["أفضّل","afaDDil","eu prefiro","I prefer"],["بعد","ba3ad","também","also"],
+  ["بس","bass","mas / só","but / only"],["صعب","Sa3b","difícil","difficult"],["سهل","sahil","fácil","easy"],
+  ["لغة","lugha","língua / idioma","language"],["عربي","3arabi","árabe","Arabic"],["برتغالي","burtughaali","português","Portuguese"],
+  ["إنجليزي","ingiliizi","inglês","English"],["ما فهمت","ma fihamt","não entendi","I didn't understand"],["شوي شوي","shway shway","devagar","slowly"],
+  ["عيد لو سمحت","3iid law sama7t","repete, por favor","repeat, please"]
+ ],
+ notes:[
+  ["“Vocês” e “eles”: terminação -uun","إنتو تـ…ون / هم يـ…ون: إنتو تتكلمون (titkallamuun) = vocês falam; هم يتكلمون (yitkallamuun) = eles falam.",[["هم يسافرون وايد","hum ysaafruun waayid","eles viajam muito","they travel a lot"]]],
+  ["Negar adjetivos: مب","Para negar adjetivos e nomes use مب (mub): أنا مب تعبان = não estou cansado. Em Abu Dhabi/Al Ain também se ouve مش (mush).",[["أنا مب مشغول","ana mub mashghuul","não estou ocupado","I'm not busy"]]],
+  ["Frases salva-vidas","Use sempre que travar numa conversa — é normal e os emiratis adoram quando você tenta!",[["تكلم شوي شوي لو سمحت","takallam shway shway law sama7t","fale devagar, por favor","speak slowly, please"]]]
+ ],
+ dlg:[
+  ["A","إنتو تتكلمون كم لغة؟","intu titkallamuun kam lugha?","Vocês falam quantas línguas?","How many languages do you speak?"],
+  ["B","نتكلم برتغالي وإنجليزي وشوي عربي.","nitkallam burtughaali w ingiliizi w shway 3arabi.","Falamos português, inglês e um pouco de árabe.","We speak Portuguese, English and a little Arabic."],
+  ["A","ما شاء الله! والعيال؟","maashaallah! w il-3iyaal?","Que maravilha! E as crianças?","Wonderful! And the kids?"],
+  ["B","هم يدرسون عربي في المدرسة.","hum yidrisuun 3arabi fi il-madrasa.","Eles estudam árabe na escola.","They study Arabic at school."],
+  ["A","إنتو مستانسين هني؟","intu mistaansiin hni?","Vocês estão felizes aqui?","Are you happy here?"],
+  ["B","إيه، مستانسين وايد، الحمد لله.","ee, mistaansiin waayid, il-7amdu lillah.","Sim, muito felizes, graças a Deus.","Yes, very happy, thank God."]
+ ],
+ quiz:[
+  ["Como negar «تعبان» (cansado)?",["مب تعبان","ما تعبان أنا","لا تعبان","تعبان مب"],0,"Adjetivos são negados com مب (mub) antes."],
+  ["«هم يتكلمون» é…",["eles falam","vocês falam","nós falamos","ele fala"],0,"هم = eles; terminação -uun."],
+  ["Você não entendeu. O que diz?",["ما فهمت، عيد لو سمحت","مع السلامة","تشرفنا","بكم؟"],0,"«ma fihamt, 3iid law sama7t» = não entendi, repete por favor."]
+ ]},
+
+/* ---------- NÍVEL 2 · INTERMEDIÁRIO (livro تواصل) ---------- */
+{id:"i1",level:"L2",title:"Conhecendo pessoas",en:"Getting acquainted",src:"تواصل · الدرس الأول: التعارف",
+ goal:"Manter uma conversa de apresentação mais longa: trabalho, cidade, estado civil.",
+ vocab:[
+  ["وين تسكن؟","wayn tiskin?","onde você mora?","where do you live?"],["أسكن في العين","askin fi il-3ayn","moro em Al Ain","I live in Al Ain"],
+  ["شو تشتغل؟","shu tishtaghil?","em que você trabalha?","what do you do?"],["أنا مدرّب","ana mudarrib","sou treinador","I'm a coach"],
+  ["موظف","muwaDHDHaf","funcionário","employee"],["شركة","sharika","empresa","company"],["متزوج","mitzawwij","casado","married"],
+  ["عندي","3indi","eu tenho","I have"],["عمرك كم؟","3umrak kam?","quantos anos você tem?","how old are you?"],
+  ["عمري … سنة","3umri … sana","tenho … anos","I'm … years old"],["من زمان؟","min zamaan?","faz tempo?","for a long time?"],
+  ["صار لي سنتين هني","Saar li santayn hni","estou aqui há dois anos","I've been here two years"],["الإمارات","il-imaaraat","os Emirados","the Emirates"],
+  ["حياك الله","7ayyaak allah","seja bem-vindo","welcome"],["الله يحييك","allah y7ayyiik","obrigado (resposta a 7ayyaak)","thank you (reply)"]
+ ],
+ notes:[
+  ["Pronomes (1): sujeito + sufixo","Revisão: أنا/إنت/إنتي/هو/هي/إحنا/إنتو/هم. Sufixos de posse: ـي (meu), ـك (seu, m.), ـج (sua, f. — Emirados), ـه (dele), ـها (dela), ـنا (nosso), ـكم (de vocês), ـهم (deles).",[["بيتنا","baytna","nossa casa","our house"],["شغلهم","shughulhum","o trabalho deles","their work"]]],
+  ["Ter: عند + sufixo","عندي (tenho), عندك (você tem), عنده (ele tem), عندنا (temos). Negativo: ما عندي.",[["عندي بنتين","3indi bintayn","tenho duas filhas","I have two daughters"],["ما عندي وقت","ma 3indi wagt","não tenho tempo","I don't have time"]]]
+ ],
+ dlg:[
+  ["A","حياك الله! إنت يديد هني؟","7ayyaak allah! inta yidiid hni?","Bem-vindo! Você é novo aqui?","Welcome! Are you new here?"],
+  ["B","الله يحييك. لا، صار لي سنتين في الإمارات.","allah y7ayyiik. la, Saar li santayn fi il-imaaraat.","Obrigado. Não, estou há dois anos nos Emirados.","Thank you. No, I've been in the UAE for two years."],
+  ["A","وين تسكن؟","wayn tiskin?","Onde você mora?","Where do you live?"],
+  ["B","أسكن في العين مع عيالي.","askin fi il-3ayn ma3a 3iyaali.","Moro em Al Ain com meus filhos.","I live in Al Ain with my kids."],
+  ["A","وشو تشتغل؟","w shu tishtaghil?","E em que você trabalha?","And what do you do?"],
+  ["B","أشتغل في شركة. وإنت؟","ashtaghil fi sharika. w inta?","Trabalho numa empresa. E você?","I work in a company. And you?"],
+  ["A","أنا موظف في البنك. تشرفنا يا كارلوس.","ana muwaDHDHaf fi il-bank. tsharrafna ya Carlos.","Sou funcionário do banco. Prazer, Carlos.","I work at the bank. Nice to meet you, Carlos."]
+ ],
+ quiz:[
+  ["Resposta educada a «حياك الله»:",["الله يحييك","وعليكم السلام","العفو","مع السلامة"],0,"7ayyaak allah → allah y7ayyiik."],
+  ["«ما عندي وقت» significa…",["não tenho tempo","tenho tempo","que horas são?","não tenho filhos"],0,"ما عندي = não tenho; وقت = tempo."],
+  ["«بيتنا» é…",["nossa casa","minha casa","casa deles","casa dela"],0,"ـنا = nosso."]
+ ]},
+
+{id:"i2",level:"L2",title:"A família",en:"Family",src:"تواصل · الدرس الثاني: الأسرة",
+ goal:"Falar da família e usar palavras de pergunta.",
+ vocab:[
+  ["العايلة","il-3aayla","a família","the family"],["الأهل","il-ahal","a família / os parentes","family / relatives"],
+  ["أبوي","ubuuy","meu pai","my father"],["أمي","ummi","minha mãe","my mother"],["أخوي","akhuuy","meu irmão","my brother"],
+  ["أختي","ukhti","minha irmã","my sister"],["زوجتي","zawjti","minha esposa","my wife"],["ريلي","rayli","meu marido","my husband"],
+  ["ولد","wild","filho / menino","son / boy"],["بنت","bint","filha / menina","daughter / girl"],["يدي","yaddi","meu avô","my grandfather"],
+  ["يدتي","yaddati","minha avó","my grandmother"],["كبير","chibiir","grande / mais velho","big / older"],["صغير","Sighayyir","pequeno / mais novo","small / younger"],
+  ["كم عدد…؟","kam 3adad…?","quantos…?","how many…?"],["هل","hal","(marca pergunta sim/não — formal)","(yes/no question marker)"]
+ ],
+ notes:[
+  ["Palavras de pergunta (1)","No livro: هل، ما، من، كم، أين (formal). No dia a dia dos Emirados: — / شو / منو / كم / وين.",[["منو هذا؟","minu haadha?","quem é este?","who is this?"],["كم ولد عندك؟","kam wild 3indak?","quantos filhos você tem?","how many sons do you have?"]]],
+  ["O “j” vira “y”","Muito típico dos Emirados: جدّي → يدي (avô), رجل → ريّال (homem), جديد → يديد (novo).",[["ريّال","rayyaal","homem","man"],["يديد","yidiid","novo","new"]]]
+ ],
+ dlg:[
+  ["A","كم واحد في عايلتك؟","kam waa7id fi 3aayaltak?","Quantas pessoas há na sua família?","How many people are in your family?"],
+  ["B","إحنا خمسة: أنا وزوجتي وثلاث عيال.","i7na khamsa: ana w zawjti w thalaath 3iyaal.","Somos cinco: eu, minha esposa e três filhos.","We're five: me, my wife and three kids."],
+  ["A","ما شاء الله! أولاد ولا بنات؟","maashaallah! awlaad walla banaat?","Que bênção! Meninos ou meninas?","Lovely! Boys or girls?"],
+  ["B","ولد وبنتين. البنات صغار.","wild w bintayn. il-banaat Sighaar.","Um menino e duas meninas. As meninas são pequenas.","One boy and two girls. The girls are little."],
+  ["A","الله يخليهم لك.","allah ykhalliihum lak.","Que Deus os conserve para você.","May God keep them for you."],
+  ["B","آمين، وإياك.","aamiin, w iyyaak.","Amém, e a você também.","Amen, and you too."]
+ ],
+ quiz:[
+  ["No khaleeji, «يدي» significa…",["meu avô","minha mão","meu tio","meu pai"],0,"جدّي → يدي: o ج vira y nos Emirados."],
+  ["«منو هذا؟» pergunta…",["quem é este?","o que é isto?","onde fica?","quanto custa?"],0,"منو = quem."],
+  ["Como responder «الله يخليهم لك»?",["آمين، وإياك","وعليكم السلام","مب زين","بكم؟"],0,"É uma bênção; responde-se «aamiin, w iyyaak»."]
+ ]},
+
+{id:"i3",level:"L2",title:"Em casa",en:"At home",src:"تواصل · الدرس الثالث: في البيت",
+ goal:"Descrever a casa e usar este/esse/aquele.",
+ vocab:[
+  ["بيت","bayt","casa","house"],["شقة","shigga","apartamento","apartment"],["فيلا","villa","vila / casa","villa"],
+  ["حجرة","7ijra","quarto","room"],["مطبخ","maTbakh","cozinha","kitchen"],["حمّام","7ammaam","banheiro","bathroom"],
+  ["صالة","Saala","sala","living room"],["مجلس","majlis","sala de visitas (majlis)","majlis / guest room"],["باب","baab","porta","door"],
+  ["دريشة","diriisha","janela (khaleeji)","window"],["سرير","sariir","cama","bed"],["طاولة","Taawla","mesa","table"],
+  ["كرسي","kursi","cadeira","chair"],["مكيّف","mkayyif","ar-condicionado","air conditioner"],["ذاك","dhaak","aquele","that (m)"],["ذيك","dheech","aquela","that (f)"]
+ ],
+ notes:[
+  ["Demonstrativos","Perto: هذا (m) / هذي (f) / هذيل (pl). Longe: ذاك (m) / ذيك (f) / ذيلاك (pl). No árabe formal: هذا، هذه، هؤلاء، ذلك، تلك.",[["هذي حجرتي","haadhi 7ijrati","este é o meu quarto","this is my room"],["ذاك المجلس","dhaak il-majlis","aquele é o majlis","that is the majlis"]]],
+  ["Cultura: o majlis","O مجلس é a sala onde se recebe visitas e se serve gahwa e tâmaras. Ao receber café, sacuda a xícara de leve quando não quiser mais.",[["تفضل القهوة","tfaDDal il-gahwa","sirva-se do café","please have some coffee"]]]
+ ],
+ dlg:[
+  ["A","بيتك وايد حلو! كم حجرة فيه؟","baytak waayid 7ilu! kam 7ijra fiih?","Sua casa é muito bonita! Quantos quartos tem?","Your house is lovely! How many rooms?"],
+  ["B","فيه ثلاث حجر، ومجلس، ومطبخ كبير.","fiih thalaath 7ijar, w majlis, w maTbakh chibiir.","Tem três quartos, um majlis e uma cozinha grande.","Three rooms, a majlis and a big kitchen."],
+  ["A","وهذي حجرة منو؟","w haadhi 7ijrat minu?","E este quarto é de quem?","And whose room is this?"],
+  ["B","هذي حجرة البنات، وذيك حجرتي.","haadhi 7ijrat il-banaat, w dheech 7ijrati.","Este é o das meninas, e aquele é o meu.","This is the girls' room, and that one is mine."],
+  ["A","تفضل، اقعد في المجلس.","tfaDDal, ig3ad fi il-majlis.","Por favor, sente-se no majlis.","Please, sit in the majlis."],
+  ["B","مشكور، الله يعطيك العافية.","mashkuur, allah ya3Tiik il-3aafya.","Obrigado, Deus te dê saúde.","Thanks, God give you health."]
+ ],
+ quiz:[
+  ["«ذيك» é usado para…",["coisa feminina longe","coisa masculina perto","plural perto","coisa masculina longe"],0,"ذيك = aquela (feminino, longe)."],
+  ["«دريشة» é…",["janela","porta","cadeira","cozinha"],0,"Khaleeji: diriisha = janela."],
+  ["O que é o «مجلس»?",["sala de receber visitas","cozinha","banheiro","garagem"],0,"Majlis = sala de visitas, centro da hospitalidade emirati."]
+ ]},
+
+{id:"i4",level:"L2",title:"Hobbies",en:"Hobbies",src:"تواصل · الدرس الرابع: الهوايات",
+ goal:"Falar dos seus hobbies em detalhe, com pronomes ligados ao verbo.",
+ vocab:[
+  ["هواية","hiwaaya","hobby","hobby"],["هوايتي","hiwaayti","meu hobby","my hobby"],["السباحة","is-sibaa7a","natação","swimming"],
+  ["القراية","il-giraaya","leitura","reading"],["الرسم","ir-rasim","desenho","drawing"],["الطبخ","iT-Tabkh","cozinhar","cooking"],
+  ["الصيد","iS-Seed","pesca / caça","fishing / hunting"],["التخييم","it-takhyiim","acampar","camping"],["البر","il-barr","o deserto (passeio)","the desert outing"],
+  ["الجيم","ij-jiim","academia","gym"],["أتمرّن","atmarran","eu treino","I train"],["أستانس","astaanis","eu me divirto","I enjoy"],
+  ["أعجبني","a3jabni","eu gostei","I liked it"],["مرة","marra","muito (gíria) / uma vez","very (slang) / once"]
+ ],
+ notes:[
+  ["Pronomes (2): objeto no verbo","Sufixos também vão no verbo: أحبه (a7ibbah) = eu gosto dele/disso; أحبها = gosto dela; شفتك (shiftak) = te vi.",[["أحب الرياضة وايد، أحبها","a7ibb ir-riyaaDa waayid, a7ibbha","gosto muito de esporte, adoro","I love sports, I love it"]]],
+  ["Cultura: o “barr”","No inverno muitas famílias emiratis acampam no deserto (البر) — ótimo tema de conversa!",[["نطلع البر في الشتا","niTla3 il-barr fi ish-shita","vamos ao deserto no inverno","we go to the desert in winter"]]]
+ ],
+ dlg:[
+  ["A","شو هوايتك؟","shu hiwaaytak?","Qual é o seu hobby?","What's your hobby?"],
+  ["B","هوايتي الجوجيتسو والتخييم.","hiwaayti il-jiu-jitsu w it-takhyiim.","Meus hobbies são jiu-jitsu e acampar.","My hobbies are jiu-jitsu and camping."],
+  ["A","تخيّمون في البر؟","tkhayymuun fi il-barr?","Vocês acampam no deserto?","Do you camp in the desert?"],
+  ["B","إيه، وفي عمان بعد. نستانس وايد.","ee, w fi 3umaan ba3ad. nistaanis waayid.","Sim, e em Omã também. Nos divertimos muito.","Yes, and in Oman too. We have a great time."],
+  ["A","حلو مرة! أنا أحب الصيد.","7ilu marra! ana a7ibb iS-Seed.","Muito legal! Eu gosto de pescar.","Very cool! I like fishing."],
+  ["B","يلا، مرة نروح مع بعض.","yalla, marra nruu7 ma3a ba3aD.","Vamos lá, um dia vamos juntos.","Let's go together sometime."]
+ ],
+ quiz:[
+  ["«أحبها» significa…",["eu gosto dela/disso (f.)","eu gosto dele","ela gosta","nós gostamos"],0,"ـها = ela / isso (feminino)."],
+  ["«البر» no contexto emirati é…",["o deserto (passeio)","o mar","a cidade","o shopping"],0,"Ir ao برّ = ir ao deserto, acampar."],
+  ["«حلو مرة» quer dizer…",["muito legal","uma vez doce","pouco bonito","de novo"],0,"No Golfo مرة na gíria = muito."]
+ ]},
+
+{id:"i5",level:"L2",title:"No mercado",en:"At the market",src:"تواصل · الدرس السادس: السوق",
+ goal:"Comprar, perguntar preços, pechinchar e reconhecer o feminino.",
+ vocab:[
+  ["بكم هذا؟","b-kam haadha?","quanto custa isto?","how much is this?"],["درهم","dirham","dirham","dirham"],["فلوس","fluus","dinheiro","money"],
+  ["غالي","ghaali","caro","expensive"],["رخيص","rakhiiS","barato","cheap"],["خصم","khaSim","desconto","discount"],
+  ["آخر سعر؟","aakhir si3ir?","qual o último preço?","best price?"],["كندورة","kandoora","kandura (túnica masculina)","kandura"],
+  ["قميص","gamiiS","camisa","shirt"],["مقاس","magaas","tamanho","size"],["لون","loon","cor","colour"],
+  ["أبيض","abyaD","branco","white"],["أسود","aswad","preto","black"],["كاش","kaash","dinheiro vivo","cash"],["بطاقة","biTaaga","cartão","card"]
+ ],
+ notes:[
+  ["Marcas do feminino","No livro: ة (taa marbuuTa), اء (como صحراء) e ى (como كبرى). Adjetivos concordam: قميص أبيض / سيارة بيضا.",[["سيارة بيضا","sayyaara bayDa","carro branco","white car"],["الصحراء","iS-Sa7raa2","o deserto","the desert"]]],
+  ["Pechinchar no souq","No souq tradicional é comum negociar; em lojas de shopping, não.",[["غالي شوي، فيه خصم؟","ghaali shway, fiih khaSim?","está um pouco caro, tem desconto?","a bit expensive, any discount?"]]]
+ ],
+ dlg:[
+  ["A","لو سمحت، بكم هذي الكندورة؟","law sama7t, b-kam haadhi il-kandoora?","Com licença, quanto custa esta kandura?","Excuse me, how much is this kandura?"],
+  ["B","بمية وخمسين درهم.","b-miya w khamsiin dirham.","Cento e cinquenta dirhams.","150 dirhams."],
+  ["A","غالي شوي! آخر سعر؟","ghaali shway! aakhir si3ir?","Um pouco caro! Qual o último preço?","A bit pricey! Best price?"],
+  ["B","عشانك، بمية وعشرين.","3ashaanak, b-miya w 3ishriin.","Para você, cento e vinte.","For you, 120."],
+  ["A","زين. عندك مقاس أكبر؟","zeen. 3indak magaas akbar?","Ok. Tem um tamanho maior?","OK. Do you have a bigger size?"],
+  ["B","إيه، تفضل. كاش ولا بطاقة؟","ee, tfaDDal. kaash walla biTaaga?","Sim, aqui. Dinheiro ou cartão?","Yes, here. Cash or card?"],
+  ["A","بطاقة، لو سمحت.","biTaaga, law sama7t.","Cartão, por favor.","Card, please."]
+ ],
+ quiz:[
+  ["«آخر سعر؟» é usado para…",["pechinchar","pedir a conta","pedir desconto no cartão","perguntar o tamanho"],0,"aakhir si3ir = qual o último (melhor) preço."],
+  ["Qual NÃO é marca de feminino?",["ـون","ة","اء","ى"],0,"ـون (-uun) é plural de verbos (eles/vocês). ة، اء، ى marcam feminino."],
+  ["«بمية وخمسين» =",["150","105","500","115"],0,"مية = 100, خمسين = 50."]
+ ]},
+
+{id:"i6",level:"L2",title:"No restaurante",en:"At the restaurant",src:"تواصل · الدرس السابع: في المطعم",
+ goal:"Reservar, pedir, reclamar com educação e ligar frases com و.",
+ vocab:[
+  ["مطعم","maT3am","restaurante","restaurant"],["المنيو","il-minyu","o cardápio","the menu"],["طاولة لشخصين","Taawla l-shakhSayn","mesa para dois","table for two"],
+  ["حجز","7ajz","reserva","reservation"],["أطلب","aTlub","eu peço","I order"],["سلطة","salaTa","salada","salad"],
+  ["مشاوي","mashaawi","grelhados","grills"],["حار","7aar","apimentado / quente","spicy / hot"],["بارد","baarid","frio","cold"],
+  ["حلويات","7alawiyyaat","sobremesas","desserts"],["لقيمات","lugaimaat","luqaimat (bolinho emirati)","luqaimat"],["الحساب","il-7isaab","a conta","the bill"],
+  ["بالعافية","bil-3aafya","bom apetite / saúde","enjoy (your meal)"],["الله يعافيك","allah y3aafiik","obrigado (resposta)","thank you (reply)"]
+ ],
+ notes:[
+  ["Ligando ideias com و","و (wa / w) = e. Gruda na palavra seguinte: سلطة ومشاوي.",[["أبا سلطة ومشاوي وعصير","aba salaTa w mashaawi w 3aSiir","quero salada, grelhados e suco","salad, grills and juice please"]]],
+  ["Educação à mesa","«بالعافية» se diz a quem come; a resposta é «الله يعافيك».",[["بالعافية!","bil-3aafya!","bom apetite!","enjoy!"]]]
+ ],
+ dlg:[
+  ["A","مساء الخير، عندكم طاولة لشخصين؟","masaa2 il-khayr, 3indkum Taawla l-shakhSayn?","Boa noite, vocês têm mesa para dois?","Good evening, table for two?"],
+  ["B","إيه، تفضلوا. هذا المنيو.","ee, tfaDDalu. haadha il-minyu.","Sim, por favor. Aqui está o cardápio.","Yes, please. Here's the menu."],
+  ["A","أبا مشاوي وسلطة، بس مب حار لو سمحت.","aba mashaawi w salaTa, bass mub 7aar law sama7t.","Quero grelhados e salada, mas não apimentado, por favor.","Grills and salad, not spicy please."],
+  ["B","زين. وتشربون شي؟","zeen. w tishrabuun shay?","Certo. E vão beber algo?","OK. Anything to drink?"],
+  ["A","عصير ليمون بالنعناع وماي.","3aSiir leemuun bin-na3naa3 w maay.","Limonada com hortelã e água.","Lemon-mint juice and water."],
+  ["B","بالعافية!","bil-3aafya!","Bom apetite!","Enjoy!"],
+  ["A","الله يعافيك. والحساب لو سمحت.","allah y3aafiik. w il-7isaab law sama7t.","Obrigado. E a conta, por favor.","Thank you. And the bill, please."]
+ ],
+ quiz:[
+  ["Resposta a «بالعافية»:",["الله يعافيك","العفو","وعليكم السلام","مشكور وايد"],0,"bil-3aafya → allah y3aafiik."],
+  ["«مب حار» =",["não apimentado","muito quente","frio","doce"],0,"مب nega adjetivos; حار = apimentado."],
+  ["«لقيمات» são…",["bolinhos doces emiratis","grelhados","pães","sucos"],0,"Luqaimat: bolinhos fritos com melado de tâmara."]
+ ]},
+
+{id:"i7",level:"L2",title:"No hospital",en:"At the hospital",src:"تواصل · الدرس الثامن: في المستشفى",
+ goal:"Explicar sintomas, marcar consulta e usar mais palavras de pergunta.",
+ vocab:[
+  ["دكتور","daktoor","médico","doctor"],["موعد","maw3id","consulta / horário","appointment"],["مريض","mariiD","doente","sick"],
+  ["يعورني","y3awwirni","está me doendo","it hurts me"],["راسي","raasi","minha cabeça","my head"],["بطني","baTni","minha barriga","my stomach"],
+  ["ظهري","DHahri","minhas costas","my back"],["ركبتي","rukbati","meu joelho","my knee"],["حرارة","7araara","febre","fever"],
+  ["كحة","ka77a","tosse","cough"],["دوا","dawa","remédio","medicine"],["حبوب","7buub","comprimidos","pills"],
+  ["سلامتك","salaamtak","melhoras","get well"],["الله يسلمك","allah ysallimk","obrigado (resposta)","thank you (reply)"],["إسعاف","is3aaf","ambulância","ambulance"]
+ ],
+ notes:[
+  ["Palavras de pergunta (2)","Formal (livro): ماذا، لماذا، متى، كيف. Khaleeji: شو، ليش، متى، كيف/شلون.",[["ليش تعبان؟","leesh ta3baan?","por que você está cansado?","why are you tired?"],["من متى؟","min mata?","desde quando?","since when?"]]],
+  ["“Está doendo”","يعورني + parte do corpo: راسي يعورني = minha cabeça dói. Útil para quem treina!",[["ركبتي تعورني من التمرين","rukbati t3awwirni min it-tamriin","meu joelho dói do treino","my knee hurts from training"]]]
+ ],
+ dlg:[
+  ["A","السلام عليكم. عندي موعد مع الدكتور.","is-salaamu 3alaykum. 3indi maw3id ma3a id-daktoor.","Olá. Tenho consulta com o médico.","Hello. I have an appointment with the doctor."],
+  ["B","وعليكم السلام. شو فيك؟","wa 3alaykum is-salaam. shu fiik?","Olá. O que você tem?","Hello. What's wrong?"],
+  ["A","ركبتي تعورني من التمرين.","rukbati t3awwirni min it-tamriin.","Meu joelho dói por causa do treino.","My knee hurts from training."],
+  ["B","من متى؟","min mata?","Desde quando?","Since when?"],
+  ["A","من ثلاث أيام. وعندي حرارة شوي.","min thalaath ayyaam. w 3indi 7araara shway.","Há três dias. E estou com um pouco de febre.","For three days. And a little fever."],
+  ["B","زين، هذا الدوا. ريّح أسبوع. سلامتك!","zeen, haadha id-dawa. rayya7 usbuu3. salaamtak!","Certo, aqui o remédio. Descanse uma semana. Melhoras!","OK, here's the medicine. Rest a week. Get well!"],
+  ["A","الله يسلمك.","allah ysallimk.","Obrigado.","Thank you."]
+ ],
+ quiz:[
+  ["Resposta a «سلامتك»:",["الله يسلمك","العفو","تشرفنا","بالعافية"],0,"salaamtak → allah ysallimk."],
+  ["«راسي يعورني» =",["minha cabeça dói","minha barriga dói","estou com febre","estou com tosse"],0,"راس = cabeça."],
+  ["«من متى؟» pergunta…",["desde quando?","de onde?","quem?","quanto?"],0,"من متى = desde quando."]
+ ]},
+
+/* ---------- NÍVEL 3 · AVANÇADO ---------- */
+{id:"x1",level:"L3",title:"Contar o que aconteceu",en:"Telling what happened",src:"Avançado · passado",
+ goal:"Usar o passado para contar o seu dia e o fim de semana.",
+ vocab:[
+  ["أمس","ams","ontem","yesterday"],["البارحة","il-baar7a","ontem à noite / ontem","last night"],["الأسبوع اللي طاف","il-usbuu3 illi Taaf","semana passada","last week"],
+  ["رحت","ri7t","eu fui","I went"],["كليت","kaleet","eu comi","I ate"],["شربت","shirbt","eu bebi","I drank"],
+  ["شفت","shift","eu vi","I saw"],["سويت","sawweet","eu fiz","I did"],["قريت","gareet","eu li","I read"],
+  ["سافرت","saafart","eu viajei","I travelled"],["ييت","yeet","eu vim","I came"],["قبل","gabil","antes / atrás","before / ago"],["بعدها","ba3adha","depois disso","after that"]
+ ],
+ notes:[
+  ["Passado: terminações","Exemplo com “ir”: رحت (eu fui), رحت (você foi), راح (ele foi), راحت (ela foi), رحنا (fomos), رحتو (vocês foram), راحوا (eles foram).",[["راح السوق","raa7 is-suug","ele foi ao mercado","he went to the market"],["رحنا البر","ri7na il-barr","fomos ao deserto","we went to the desert"]]],
+  ["Negação no passado","ما + verbo no passado: ما رحت (não fui).",[["ما شفته","ma shifta","não o vi","I didn't see him"]]]
+ ],
+ dlg:[
+  ["A","شو سويت في الويكند؟","shu sawweet fi il-weekend?","O que você fez no fim de semana?","What did you do at the weekend?"],
+  ["B","رحنا البر وخيّمنا ليلتين.","ri7na il-barr w khayyamna leelatayn.","Fomos ao deserto e acampamos duas noites.","We went to the desert and camped two nights."],
+  ["A","ما شاء الله! والجو كان زين؟","maashaallah! w ij-jaww kaan zeen?","Que bom! E o tempo estava bom?","Great! Was the weather nice?"],
+  ["B","إيه، بس بالليل كان بارد وايد.","ee, bass bil-leel kaan baarid waayid.","Sim, mas à noite estava muito frio.","Yes, but at night it was very cold."],
+  ["A","وشو كليتو؟","w shu kaleetu?","E o que vocês comeram?","And what did you eat?"],
+  ["B","سوينا مشاوي وشربنا كرك.","sawweena mashaawi w shiribna karak.","Fizemos churrasco e bebemos chá karak.","We grilled and drank karak tea."]
+ ],
+ quiz:[
+  ["«رحنا» =",["nós fomos","eu fui","eles foram","vamos"],0,"ـنا no passado = nós."],
+  ["«ما شفته» =",["não o vi","eu o vi","vou vê-lo","não o vejo"],0,"ما + passado = negação."],
+  ["«الأسبوع اللي طاف» =",["semana passada","semana que vem","esta semana","fim de semana"],0,"اللي طاف = que passou."]
+ ]},
+
+{id:"x2",level:"L3",title:"Planos e desejos",en:"Plans & wishes",src:"Avançado · futuro e intenção",
+ goal:"Falar de metas, desejos e condições (se…).",
+ vocab:[
+  ["أبا أتعلم","aba at3allam","quero aprender","I want to learn"],["أتمنى","atmanna","eu desejo / espero","I wish"],["ناوي","naawi","pretendo","I intend"],
+  ["خطة","khiTTa","plano","plan"],["هدف","hadaf","meta","goal"],["لو","law","se (hipótese)","if"],
+  ["إذا","idha","se (condição)","if"],["عشان","3ashaan","para / porque","so that / because"],["يمكن","yimkin","talvez","maybe"],
+  ["أكيد","akiid","com certeza","for sure"],["بطّل","baTTal","parar / desistir","to quit"],["أكمّل","akammil","continuar","to continue"]
+ ],
+ notes:[
+  ["Condição com إذا","إذا + passado, futuro com بـ: إذا خلّصت، بتصل بك = se eu terminar, ligo para você.",[["إذا درست كل يوم، بتتكلم عربي","idha darast kill yoom, bititkallam 3arabi","se estudar todo dia, vai falar árabe","if you study daily, you'll speak Arabic"]]],
+  ["Finalidade com عشان","عشان = para / porque.",[["أدرس عشان أتكلم مع الناس","adris 3ashaan atkallam ma3a in-naas","estudo para falar com as pessoas","I study to talk with people"]]]
+ ],
+ dlg:[
+  ["A","شو هدفك هالسنة؟","shu hadafak hal-sana?","Qual é a sua meta este ano?","What's your goal this year?"],
+  ["B","أبا أتكلم عربي زين عشان أتواصل مع الناس هني.","aba atkallam 3arabi zeen 3ashaan atwaaSal ma3a in-naas hni.","Quero falar árabe bem para me comunicar com as pessoas aqui.","I want to speak good Arabic to connect with people here."],
+  ["A","حلو! وكيف بتسوي؟","7ilu! w kayf bitsawwi?","Legal! E como vai fazer?","Nice! How will you do it?"],
+  ["B","بدرس شوي كل يوم، وما ببطّل.","badris shway kill yoom, w ma babaTTil.","Vou estudar um pouco todo dia e não vou desistir.","I'll study a little every day and won't quit."],
+  ["A","إذا كمّلت جي، بتوصل أكيد.","idha kammalt chi, bitooSal akiid.","Se continuar assim, vai chegar com certeza.","If you keep going like this, you'll get there for sure."]
+ ],
+ quiz:[
+  ["«عشان» significa…",["para / porque","se","talvez","mas"],0,"3ashaan = para, a fim de / porque."],
+  ["«ما ببطّل» =",["não vou desistir","não desisti","vou parar","parei"],0,"بـ = futuro; ما = não; بطّل = parar/desistir."],
+  ["«إذا» introduz…",["uma condição","uma pergunta","um lugar","o passado"],0,"إذا = se."]
+ ]},
+
+{id:"x3",level:"L3",title:"Trabalho e reuniões",en:"Work & meetings",src:"Avançado · ambiente profissional",
+ goal:"Comunicar-se com colegas, marcar reuniões e fazer pedidos educados.",
+ vocab:[
+  ["اجتماع","ijtimaa3","reunião","meeting"],["مدير","mudiir","gerente / diretor","manager"],["زميل","zamiil","colega","colleague"],
+  ["مشروع","mashruu3","projeto","project"],["إيميل","email","e-mail","email"],["تقرير","tagriir","relatório","report"],
+  ["لو سمحت ممكن…؟","law sama7t mumkin…?","por favor, poderia…?","could you please…?"],["أعتذر","a3tadhir","peço desculpas","I apologise"],["متأخر","mit2akhkhir","atrasado","late"],
+  ["أرسل","arsil","envio","I send"],["أخلّص","akhalliS","termino","I finish"],["إجازة","ijaaza","folga / férias","leave / holiday"],["إن شاء الله","inshaallah","se Deus quiser (sim, combinado)","God willing"]
+ ],
+ notes:[
+  ["Pedidos educados","Use ممكن + verbo (pode…?) e لو سمحت. Para respeito maior: «يا أستاذ» / «طال عمرك» (tradicional, a superiores).",[["ممكن ترسل لي التقرير؟","mumkin tirsil li it-tagriir?","pode me enviar o relatório?","can you send me the report?"]]],
+  ["“Inshaallah” no trabalho","É muito usado para confirmar compromissos futuros. Responda também com «إن شاء الله».",[["نشوفك باجر إن شاء الله","nshuufak baachir inshaallah","te vemos amanhã, se Deus quiser","see you tomorrow, God willing"]]]
+ ],
+ dlg:[
+  ["A","صباح الخير. الاجتماع الساعة كم؟","Sabaa7 il-khayr. il-ijtimaa3 is-saa3a kam?","Bom dia. A reunião é a que horas?","Good morning. What time is the meeting?"],
+  ["B","الساعة عشر في مكتب المدير.","is-saa3a 3ashar fi maktab il-mudiir.","Às dez, na sala do gerente.","At ten, in the manager's office."],
+  ["A","أعتذر، بتأخر عشر دقايق.","a3tadhir, bat2akhkhar 3ashar dagaayig.","Desculpe, vou me atrasar dez minutos.","Sorry, I'll be ten minutes late."],
+  ["B","مافي مشكلة. ممكن ترسل التقرير قبل الاجتماع؟","maafi mushkila. mumkin tirsil it-tagriir gabil il-ijtimaa3?","Sem problema. Pode enviar o relatório antes?","No problem. Can you send the report before?"],
+  ["A","أكيد، بأرسله الحين.","akiid, ba-arsilah il7iin.","Claro, envio agora.","Sure, I'll send it now."],
+  ["B","مشكور. نشوفك الساعة عشر إن شاء الله.","mashkuur. nshuufak is-saa3a 3ashar inshaallah.","Obrigado. Até às dez, se Deus quiser.","Thanks. See you at ten, God willing."]
+ ],
+ quiz:[
+  ["Como pedir educadamente “pode enviar?”",["ممكن ترسل؟","أرسل!","ما ترسل","ليش ترسل؟"],0,"mumkin + verbo = pode…?"],
+  ["«أعتذر» =",["peço desculpas","obrigado","atrasado","com licença"],0,"a3tadhir = peço desculpas."],
+  ["«بتأخر» =",["vou me atrasar","me atrasei","estou adiantado","não atraso"],0,"بـ = futuro."]
+ ]},
+
+{id:"x4",level:"L3",title:"Viagem e hotel",en:"Travel & hotel",src:"Avançado · viagem",
+ goal:"Resolver check-in, aeroporto e reservas.",
+ vocab:[
+  ["حجز","7ajz","reserva","booking"],["جواز السفر","jawaaz is-safar","passaporte","passport"],["تذكرة","tadhkara","passagem / ingresso","ticket"],
+  ["رحلة","ri7la","voo / viagem","flight / trip"],["بوابة","bawwaaba","portão","gate"],["شنطة","shanTa","mala","bag"],
+  ["غرفة","ghurfa","quarto (hotel)","room"],["مفتاح","miftaa7","chave","key"],["فطور","fuTuur","café da manhã (hotel)","breakfast"],
+  ["تأخير","ta2khiir","atraso","delay"],["وصلت","wiSalt","cheguei","I arrived"],["أطلع","aTla3","eu saio / faço check-out","I check out"]
+ ],
+ notes:[
+  ["Formal x dialeto","Em aeroportos e hotéis você vai ouvir mais árabe formal: «غرفة» (formal) = «حجرة» (casa); «فطور» (formal) = «ريوق» (khaleeji).",[["هل لديك حجز؟","hal ladayk 7ajz?","você tem reserva? (formal)","do you have a booking? (formal)"],["عندك حجز؟","3indak 7ajz?","você tem reserva? (khaleeji)","do you have a booking?"]]]
+ ],
+ dlg:[
+  ["A","مساء الخير، عندي حجز باسم كارلوس لوز.","masaa2 il-khayr, 3indi 7ajz b-ism Carlos Luz.","Boa noite, tenho reserva em nome de Carlos Luz.","Good evening, I have a booking under Carlos Luz."],
+  ["B","حياك الله. جواز السفر لو سمحت.","7ayyaak allah. jawaaz is-safar law sama7t.","Bem-vindo. Seu passaporte, por favor.","Welcome. Passport, please."],
+  ["A","تفضل. الفطور الساعة كم؟","tfaDDal. il-fuTuur is-saa3a kam?","Aqui está. Que horas é o café da manhã?","Here. What time is breakfast?"],
+  ["B","من سبعة لين عشرة. هذا مفتاح الغرفة.","min sab3a leen 3ashara. haadha miftaa7 il-ghurfa.","Das sete às dez. Aqui está a chave do quarto.","Seven to ten. Here's your room key."],
+  ["A","مشكور. وممكن تاكسي للمطار باجر الساعة ستة؟","mashkuur. w mumkin taksi lil-maTaar baachir is-saa3a sitta?","Obrigado. Pode um táxi para o aeroporto amanhã às seis?","Thanks. Could I get a taxi to the airport tomorrow at six?"],
+  ["B","أكيد، بنحجز لك.","akiid, bin7ajiz lak.","Claro, vamos reservar para você.","Sure, we'll book it for you."]
+ ],
+ quiz:[
+  ["«جواز السفر» =",["passaporte","passagem","mala","portão"],0,"jawaaz is-safar = passaporte."],
+  ["«من سبعة لين عشرة» =",["das sete às dez","às sete e dez","sete ou dez","de dez a sete"],0,"لين (leen) = até (khaleeji)."],
+  ["«هل لديك حجز؟» é…",["árabe formal","khaleeji","egípcio","inglês"],0,"هل e لديك são formais; no dialeto: عندك حجز؟"]
+ ]},
+
+{id:"x5",level:"L3",title:"Opinião e emoções",en:"Opinions & emotions",src:"Avançado · argumentar",
+ goal:"Dar opinião, concordar, discordar e falar de sentimentos.",
+ vocab:[
+  ["أعتقد إن","a3tagid inn","acho que","I think that"],["في رأيي","fi ra2yi","na minha opinião","in my opinion"],["أوافق","awaafig","concordo","I agree"],
+  ["ما أوافق","ma awaafig","não concordo","I disagree"],["صح","Sa77","certo","right"],["غلط","ghalaT","errado","wrong"],
+  ["لأن","li2ann","porque","because"],["بس","bass","mas","but"],["متحمّس","mit7ammis","animado","excited"],
+  ["قلقان","galgaan","preocupado","worried"],["فخور","fakhuur","orgulhoso","proud"],["صبر","Sabir","paciência","patience"],["يستاهل","yistaahil","vale a pena","it's worth it"]
+ ],
+ notes:[
+  ["Estrutura de opinião","في رأيي + frase + لأن + motivo.",[["في رأيي العربي صعب بس يستاهل","fi ra2yi il-3arabi Sa3b bass yistaahil","na minha opinião o árabe é difícil, mas vale a pena","in my opinion Arabic is hard but worth it"]]],
+  ["Falar de emoções","Nomear o que sente ajuda a aprender (e a viver!): أنا قلقان شوي / أنا فخور بنفسي.",[["أنا فخور بنفسي","ana fakhuur b-nafsi","tenho orgulho de mim","I'm proud of myself"]]]
+ ],
+ dlg:[
+  ["A","شو رأيك في العربي؟","shu ra2yak fi il-3arabi?","O que você acha do árabe?","What do you think of Arabic?"],
+  ["B","في رأيي صعب شوي، بس يستاهل.","fi ra2yi Sa3b shway, bass yistaahil.","Na minha opinião é um pouco difícil, mas vale a pena.","I think it's a bit hard, but worth it."],
+  ["A","ليش يستاهل؟","leesh yistaahil?","Por que vale a pena?","Why is it worth it?"],
+  ["B","لأن الناس هني يفرحون لما أتكلم وياهم.","li2ann in-naas hni yifra7uun lamma atkallam wiyyaahum.","Porque as pessoas aqui ficam felizes quando falo com elas.","Because people here are happy when I speak with them."],
+  ["A","صح! وأنا أوافقك. لازم صبر بس.","Sa77! w ana awaafgak. laazim Sabir bass.","Verdade! Concordo. Só precisa de paciência.","True! I agree. It just takes patience."],
+  ["B","إيه، وأنا فخور إني ما بطّلت.","ee, w ana fakhuur inni ma baTTalt.","Sim, e tenho orgulho de não ter desistido.","Yes, and I'm proud I didn't give up."]
+ ],
+ quiz:[
+  ["«يستاهل» =",["vale a pena","está errado","é fácil","não concordo"],0,"yistaahil = merece / vale a pena."],
+  ["Para discordar:",["ما أوافق","أوافق","صح","أكيد"],0,"ma awaafig = não concordo."],
+  ["«قلقان» =",["preocupado","animado","orgulhoso","cansado"],0,"galgaan = preocupado."]
+ ]},
+
+{id:"x6",level:"L3",title:"Telefone e emergências",en:"Phone & emergencies",src:"Avançado · situações reais",
+ goal:"Atender e fazer ligações, deixar recado e pedir ajuda.",
+ vocab:[
+  ["ألو","aloo","alô","hello (phone)"],["منو معاي؟","minu ma3aay?","quem fala?","who's speaking?"],["معاك كارلوس","ma3aak Carlos","aqui é o Carlos","Carlos speaking"],
+  ["اتصل","ittiSil","ligar","to call"],["بتصل فيك","battiSil fiik","te ligo","I'll call you"],["رسالة","risaala","mensagem","message"],
+  ["الخط مشغول","il-khaTT mashghuul","a linha está ocupada","the line is busy"],["ساعدني","saa3idni","me ajude","help me"],["شرطة","shurTa","polícia","police"],
+  ["حادث","7aadith","acidente","accident"],["ضاع","Daa3","perdeu-se","got lost"],["بسرعة","b-sur3a","rápido","quickly"],["٩٩٩","tis3a tis3a tis3a","polícia nos Emirados","UAE police"],["٩٩٨","tis3a tis3a thamaanya","ambulância nos Emirados","UAE ambulance"]
+ ],
+ notes:[
+  ["Ao telefone","Comece com «ألو، السلام عليكم» e se apresente com «معاك + nome».",[["ألو، معاك كارلوس","aloo, ma3aak Carlos","alô, aqui é o Carlos","hello, Carlos speaking"]]],
+  ["Emergência","Nos Emirados: 999 polícia, 998 ambulância, 997 bombeiros. Frases curtas e claras.",[["فيه حادث، ساعدونا","fiih 7aadith, saa3iduuna","houve um acidente, ajudem-nos","there's an accident, help us"]]]
+ ],
+ dlg:[
+  ["A","ألو، السلام عليكم.","aloo, is-salaamu 3alaykum.","Alô, a paz esteja com você.","Hello, peace be upon you."],
+  ["B","وعليكم السلام. منو معاي؟","wa 3alaykum is-salaam. minu ma3aay?","E com você a paz. Quem fala?","And upon you peace. Who's this?"],
+  ["A","معاك كارلوس. خالد موجود؟","ma3aak Carlos. Khaalid mawjuud?","Aqui é o Carlos. O Khalid está?","It's Carlos. Is Khalid there?"],
+  ["B","لا، طلع. تبا تخلي له رسالة؟","la, Tila3. tiba tkhalli lah risaala?","Não, saiu. Quer deixar recado?","No, he's out. Want to leave a message?"],
+  ["A","إيه، قول له يتصل فيني لو سمحت.","ee, guul lah yittiSil fiini law sama7t.","Sim, diga para ele me ligar, por favor.","Yes, tell him to call me, please."],
+  ["B","إن شاء الله. مع السلامة.","inshaallah. ma3a is-salaama.","Pode deixar. Tchau.","Sure. Goodbye."]
+ ],
+ quiz:[
+  ["Ambulância nos Emirados:",["٩٩٨","٩٩٩","١٩٠","١٩٢"],0,"998 = ambulância; 999 = polícia."],
+  ["«منو معاي؟» =",["quem fala?","onde você está?","pode repetir?","tudo bem?"],0,"Ao telefone: quem está comigo/falando?"],
+  ["«قول له يتصل فيني» =",["diga para ele me ligar","eu ligo para ele","ele ligou","não ligue"],0,"قول له = diga a ele; يتصل فيني = me ligar."]
+ ]},
+
+{id:"x7",level:"L3",title:"Ler placas e árabe formal",en:"Reading signs & formal Arabic",src:"Avançado · leitura do dia a dia",
+ goal:"Entender placas, avisos e cardápios em árabe padrão (fusha).",
+ vocab:[
+  ["مدخل","madkhal","entrada","entrance"],["مخرج","makhraj","saída","exit"],["ممنوع التدخين","mamnuu3 it-tadkhiin","proibido fumar","no smoking"],
+  ["مغلق","mughlag","fechado","closed"],["مفتوح","maftuu7","aberto","open"],["اسحب","is7ab","puxe","pull"],
+  ["ادفع","idfa3","empurre","push"],["موقف","mawgif","estacionamento","parking"],["رجال","rijaal","homens","men"],
+  ["نساء","nisaa2","mulheres","women"],["الطوارئ","iT-Tawaari2","emergência (PS)","emergency"],["مصلى","muSalla","sala de oração","prayer room"],
+  ["شارع","shaari3","rua","street"],["خروج","khuruuj","saída (aeroporto)","exit / departures"]
+ ],
+ notes:[
+  ["Por que fusha nas placas?","Escrita oficial nos Emirados é em árabe padrão (fusha). A boa notícia: você já lê as letras — agora é reconhecer as palavras-chave.",[["ادفع / اسحب","idfa3 / is7ab","empurre / puxe","push / pull"]]],
+  ["Dica de leitura","Procure a raiz (3 consoantes): د-خ-ل = entrar → مدخل (entrada), دخول (entrada), تدخين é outra raiz (د-خ-ن = fumaça)!",[["دخول","dukhuul","entrada (ato de entrar)","entry"]]]
+ ],
+ dlg:[
+  ["A","لو سمحت، وين المخرج؟","law sama7t, wayn il-makhraj?","Com licença, onde é a saída?","Excuse me, where's the exit?"],
+  ["B","شوف اللوحة: «مخرج» على اليسار.","shuuf il-loo7a: «makhraj» 3ala il-yisaar.","Veja a placa: «saída» à esquerda.","See the sign: “exit” on the left."],
+  ["A","والموقف؟","w il-mawgif?","E o estacionamento?","And the parking?"],
+  ["B","تحت، الطابق الأول. بس انتبه، المدخل مغلق الحين.","ta7at, iT-Taabig il-awwal. bass intibih, il-madkhal mughlag il7iin.","Embaixo, primeiro andar. Mas atenção, a entrada está fechada agora.","Downstairs, first floor. But the entrance is closed now."],
+  ["A","زين، مشكور.","zeen, mashkuur.","Ok, obrigado.","OK, thanks."]
+ ],
+ quiz:[
+  ["Na porta está escrito «اسحب». Você…",["puxa","empurra","não entra","bate"],0,"اسحب = puxe; ادفع = empurre."],
+  ["«ممنوع التدخين» =",["proibido fumar","proibido estacionar","entrada proibida","só homens"],0,"ممنوع = proibido; التدخين = fumar."],
+  ["«الطوارئ» no hospital é…",["o pronto-socorro","a farmácia","a saída","a recepção"],0,"iT-Tawaari2 = emergências."]
+ ]}
+];
+
+/* ---------- Frases de inteligência emocional (inspiradas nas ideias de “Aprendendo Inteligência”, de Pierluigi Piazzi; texto próprio) ---------- */
+const EI_PHRASES = [
+ "Pouco, mas todo dia: é assim que o cérebro grava de verdade. Você fez a sua parte hoje.",
+ "Hoje você não foi só aluno — foi estudante. Quem estuda por conta própria cresce de verdade.",
+ "Revise isto hoje à noite, nem que seja por 5 minutos. O sono transforma o que você aprendeu em memória de longo prazo.",
+ "Errar faz parte. Cada erro corrigido é um neurônio novo se conectando.",
+ "Você está fazendo musculação com o cérebro. Dói um pouco no começo — e é exatamente assim que ele fica mais forte.",
+ "Constância vence talento. Mais um dia na conta, Carlos!",
+ "Ninguém nasce sabendo árabe. Todo emirati também começou com “alif, baa, taa”.",
+ "Você leu da direita para a esquerda sem perceber. Seu cérebro já está se adaptando!",
+ "Orgulhe-se do progresso, não da perfeição.",
+ "Escrever à mão ajuda a fixar. Que tal copiar 3 palavras de hoje num caderno?",
+ "Cansou? É sinal de que o cérebro trabalhou. Descanse e volte amanhã — o descanso também ensina.",
+ "Comparar-se com os outros rouba energia. Compare-se com o Carlos de ontem: ele sabia menos.",
+ "Cada conversa que você tentar, mesmo com erros, vale mais que dez páginas lidas em silêncio.",
+ "Disciplina é escolher o que você quer MAIS em vez do que quer AGORA. Você escolheu bem.",
+ "Atrasar não impede ninguém de chegar. Só parar impede.",
+ "Você não precisa de motivação para começar; você precisa começar para ganhar motivação.",
+ "Respire. Um passo de cada vez. Hoje foi mais um passo.",
+ "Quem aprende uma língua ganha uma nova forma de enxergar o mundo. Você está abrindo uma porta enorme.",
+ "Estudar antes da aula e revisar no mesmo dia: esse é o segredo dos bons estudantes.",
+ "Sua dedicação de hoje é o “ma shaa allah” que vão te dizer amanhã.",
+ "Sentir dificuldade não é sinal de que você não consegue — é sinal de que está aprendendo algo novo.",
+ "Celebre as pequenas vitórias. Elas constroem as grandes.",
+ "A paciência (صبر) é metade do caminho. Você já percorreu um bom pedaço.",
+ "Seu esforço é invisível hoje e evidente amanhã.",
+ "Você é capaz de aprender qualquer coisa a que se dedique com regularidade.",
+ "Trocar o celular por 15 minutos de estudo é uma vitória contra a distração. Parabéns!",
+ "Quando a frase sai da boca pela primeira vez, ela deixa de ser do livro e passa a ser sua.",
+ "Errou a pronúncia? Ótimo. Agora você sabe onde treinar.",
+ "Quem ensina aprende duas vezes. Ensine uma palavra de hoje para alguém de casa.",
+ "Confiança não vem antes de tentar. Vem depois de tentar muitas vezes.",
+ "Hoje você ficou um pouco mais inteligente — literalmente. Seu cérebro mudou de forma.",
+ "Mais importante do que a velocidade é a direção. E você está na direção certa.",
+ "Faça as pazes com o “ainda”: você ainda não fala fluente. AINDA.",
+ "Seja gentil consigo mesmo nos dias difíceis. Voltar já é vencer.",
+ "Uma língua se aprende com o ouvido, a boca e o coração. Continue ouvindo e falando.",
+ "Você cumpriu o que prometeu a si mesmo hoje. Isso constrói autoestima de verdade.",
+ "Dormir bem hoje vai fazer este conteúdo grudar. Bom descanso, campeão!",
+ "Cada letra que você reconhece é uma vitória que ninguém tira de você.",
+ "Sinta orgulho: aprender árabe adulto exige coragem. E você tem.",
+ "O segredo não é estudar muito num dia. É não deixar o dia passar sem estudar."
+];
+
+const AUDIO_MAP={};
+const ICONS={"house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "pen-line": "<path d=\"M13 21h8\" /> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" />", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />", "mic": "<path d=\"M12 19v3\" /> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "languages": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "turtle": "<path d=\"m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4z\" /> <path d=\"M4.82 7.9 8 10\" /> <path d=\"M15.18 7.9 12 10\" /> <path d=\"M16.93 10H20a2 2 0 0 1 0 4H2\" />", "rabbit": "<path d=\"M13 16a3 3 0 0 1 2.24 5\" /> <path d=\"M18 12h.01\" /> <path d=\"M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3\" /> <path d=\"M20 8.54V4a2 2 0 1 0-4 0v3\" /> <path d=\"M7.612 12.524a3 3 0 1 0-1.6 4.3\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "keyboard": "<path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "type": "<path d=\"M12 4v16\" /> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\" /> <path d=\"M9 20h6\" />", "heart-handshake": "<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" />"};
+</script>
+<script>
+"use strict";
+/* ================= STATE ================= */
+const KEY="arabe-emirados-carlos-v1";
+const DEF={name:"Carlos Luz",xp:0,streak:0,lastDay:"",days:{},done:{},exams:{},certs:{},missed:[],scores:{},speed:0.8,unlockAll:false,start:new Date().toISOString().slice(0,10),eiIdx:0,mins:0};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function dayRec(){const t=today();S.days[t]=S.days[t]||{min:0,ok:0,bad:0,xp:0};return S.days[t]}
+function touchStreak(){const t=today();if(S.lastDay===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.toISOString().slice(0,10);
+ const yl=new Date(Date.now()-864e5);const ysl=yl.getFullYear()+"-"+String(yl.getMonth()+1).padStart(2,"0")+"-"+String(yl.getDate()).padStart(2,"0");
+ S.streak=(S.lastDay===ysl||S.lastDay===ys)?S.streak+1:1;S.lastDay=t;save()}
+function addXp(n){S.xp+=n;dayRec().xp+=n;touchStreak();save();hdr()}
+function track(ok,item){const d=dayRec();ok?d.ok++:d.bad++;if(!ok&&item){S.missed=S.missed.filter(m=>m[0]!==item[0]);S.missed.unshift(item.slice(0,4).concat([item[4]||""]));S.missed=S.missed.slice(0,60)}
+ if(ok&&item){const i=S.missed.findIndex(m=>m[0]===item[0]);if(i>-1&&Math.random()<.5)S.missed.splice(i,1)}save()}
+/* active-time tracker */
+let lastAct=Date.now();["pointerdown","keydown"].forEach(e=>addEventListener(e,()=>lastAct=Date.now()));
+setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastAct<90000){dayRec().min+=0.25;S.mins+=0.25;save()}},15000);
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const TAT="ـ";
+function forms(L){const c=L.c;return L.j?{iso:c,ini:c+TAT,med:TAT+c+TAT,fin:TAT+c}:{iso:c,ini:c,med:TAT+c,fin:TAT+c}}
+const POS={iso:"Isolada",ini:"Inicial",med:"Medial",fin:"Final"};
+
+const ic=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${(typeof ICONS!=="undefined"&&ICONS[n])||""}</svg>`;
+const spkBtn=(t,cls="")=>`<button class="spk ${cls}" data-say="${esc(t)}" aria-label="Ouvir">${ic("volume-2")}</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();say(b.dataset.say)}});
+
+/* ================= AUDIO ================= */
+const AUD=(typeof AUDIO_MAP!=="undefined")?AUDIO_MAP:{};
+const norm=s=>String(s).replace(/[ً-ْـٰ]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[؟?!.,،«»:]/g,"").replace(/\s+/g," ").trim();
+let curAudio=null,arVoice=null;
+function loadVoices(){const v=speechSynthesis.getVoices();arVoice=v.find(x=>/ar[-_]AE/i.test(x.lang))||v.find(x=>/ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function say(text){
+ try{if(curAudio){curAudio.pause();curAudio=null}speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+ const k=norm(text);const src=AUD[k];
+ if(src){curAudio=new Audio(src);curAudio.playbackRate=S.speed;curAudio.preservesPitch=true;curAudio.play().catch(()=>tts(text));return}
+ tts(text)}
+function tts(text){if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(text);u.lang=arVoice?arVoice.lang:"ar-AE";if(arVoice)u.voice=arVoice;u.rate=S.speed<1?0.7:0.95;speechSynthesis.speak(u)}
+function sfx(ok){try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
+ o.type="sine";const t=c.currentTime;if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.1)}else{o.frequency.setValueAtTime(220,t)}
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.36)}catch(e){}}
+
+/* ================= COURSE MODEL ================= */
+const L0_QUIZ={
+ a0:[["Em que direção se escreve o árabe?",["Da direita para a esquerda","Da esquerda para a direita","De cima para baixo","Tanto faz"],0,"O árabe começa na DIREITA. Só os números vão da esquerda para a direita."],
+     ["Quantas formas uma letra árabe pode ter?",["4","2","1","28"],0,"Isolada, inicial, medial e final."],
+     ["Qual destas letras NÃO se liga à seguinte?",["د","ب","س","م"],0,"ا د ذ ر ز و não ligam para a frente."],
+     ["As vogais curtas (a, i, u) normalmente…",["não aparecem escritas","são letras grandes","vêm só no fim","não existem"],0,"São sinais pequenos (harakat) que quase sempre são omitidos."],
+     ["Nos Emirados, «قهوة» (café) soa…",["gahwa","qahwa","kahwa","ahwa"],0,"No khaleeji o ق vira “g”."]],
+ a8:[["Qual sinal faz o som “i”?",["kasra ( ِ )","fatha ( َ )","damma ( ُ )","sukuun ( ْ )"],0,"Kasra é o risquinho EMBAIXO da letra."],
+     ["O que a shadda ( ّ ) faz?",["dobra a letra","tira a vogal","acrescenta “n”","faz som “u”"],0,"Shadda = letra dobrada: 7ammaam."],
+     ["«شُكْراً» termina com “an” por causa do…",["tanwiin","sukuun","shadda","kasra"],0,"Os dois risquinhos (tanwiin) somam “n”."],
+     ["بُ se lê…",["bu","ba","bi","b"],0,"Damma ( ُ ) = u."]],
+ a9:[["A letra ة aparece…",["só no fim da palavra","só no começo","no meio","em qualquer lugar"],0,"taa marbuuTa só fica no fim e costuma indicar feminino."],
+     ["«الشمس» se pronuncia…",["ish-shams","al-lshams","il-shams","ash-sams"],0,"ش é letra solar: o L some e o ش dobra."],
+     ["O que significa «لا»?",["não","sim","o / a","e"],0,"لا (laa) = não. É ل + ا juntos."],
+     ["O artigo «ال» significa…",["o / a / os / as","um / uma","e","de"],0,"ال é o artigo definido e não muda com gênero ou número."]]
+};
+const ALLUNITS=[L0_INTRO].concat(LETTER_GROUPS.map(g=>({id:g.id,level:"L0",title:"Letras "+g.title,en:"Letters",group:g,goal:g.tip})),[L0_HARAKAT,L0_SPECIAL],UNITS);
+const byId=id=>ALLUNITS.find(u=>u.id===id);
+const unitsOf=lv=>ALLUNITS.filter(u=>u.level===lv);
+function stepsOf(u){if(u.group)return[["learn","Aprender"],["practice","Prática"],["write","Escrever"]];if(u.level==="L0")return[["learn","Aprender"],["practice","Prática"]];return[["learn","Aprender"],["talk","Conversa"],["practice","Prática"],["speak","Falar"]]}
+const isDone=(u,s)=>!!(S.done[u.id]&&S.done[u.id][s]);
+const unitDone=u=>stepsOf(u).every(([s])=>isDone(u,s));
+function unitUnlocked(u){if(S.unlockAll)return true;const lv=u.level,list=unitsOf(lv),i=list.indexOf(u);
+ if(i===0){const li=LEVELS.findIndex(l=>l.id===lv);return li===0||!!S.exams[LEVELS[li-1].id]}
+ return isDone(list[i-1],"practice")}
+const levelReady=lv=>unitsOf(lv).every(u=>isDone(u,"practice"));
+function nextStep(){for(const u of ALLUNITS){if(!unitUnlocked(u))continue;for(const [s,n] of stepsOf(u))if(!isDone(u,s))return{u,s,n}}
+ for(const l of LEVELS)if(levelReady(l.id)&&!S.exams[l.id])return{exam:l};return null}
+function vocabOf(u){if(u.group)return u.group.idx.map(i=>LETTERS[i].w);if(u.vocab)return u.vocab;return (u.notes||[]).flatMap(n=>n[2])}
+
+/* ================= QUESTION GENERATORS ================= */
+function qMeaning(item,pool){const ds=pick(pool.filter(p=>p[2]!==item[2]),3);return{type:"mc",prompt:"O que significa?",ar:item[0],tr:item[1],auto:item[0],
+ opts:shuffle([item].concat(ds)).map(o=>({html:`${esc(o[2])}<span class="en">${esc(o[3])}</span>`,ok:o===item})),why:`«${item[0]}» (${item[1]}) = ${item[2]} · ${item[3]}`,item}}
+function qToAr(item,pool){const ds=pick(pool.filter(p=>p[0]!==item[0]),3);return{type:"mc",prompt:`Como se diz: <b>${esc(item[2])}</b><span class="en">${esc(item[3])}</span>`,
+ opts:shuffle([item].concat(ds)).map(o=>({html:`<span class="ar">${esc(o[0])}</span><br><span class="tr">${esc(o[1])}</span>`,ok:o===item,say:o[0]})),why:`${item[2]} = «${item[0]}» (${item[1]})`,item}}
+function qListen(item,pool){const ds=pick(pool.filter(p=>p[0]!==item[0]),3);return{type:"mc",prompt:"Ouça e escolha o que você escutou",listen:item[0],auto:item[0],
+ opts:shuffle([item].concat(ds)).map(o=>({html:`<span class="ar">${esc(o[0])}</span>`,reveal:o[1]+", "+o[2],ok:o===item})),why:`Você ouviu «${item[0]}» (${item[1]}) = ${item[2]}`,item}}
+function qOrder(line){const words=line[1].replace(/[.!؟?،,]/g,"").split(/\s+/).filter(Boolean);return{type:"order",prompt:`Monte a frase em árabe (da direita para a esquerda):<br><b>${esc(line[3])}</b>`,words,answer:words.join(" "),auto:null,
+ why:`Ordem certa: «${line[1]}» (${line[2]})`,item:[line[1],line[2],line[3],line[4]]}}
+function qCustom(c,u){return{type:"mc",prompt:esc(c[0]).replace(/«([^»]+)»/g,'«<span class="ar">$1</span>»'),opts:c[1].map((o,i)=>({html:/[؀-ۿ]/.test(o)?`<span class="ar">${esc(o)}</span>`:esc(o),ok:i===c[2],say:/[؀-ۿ]/.test(o)?o:null})).sort(()=>Math.random()-.5),why:c[3],item:null}}
+function qReply(u,i){const d=u.dlg,line=d[i],prev=d[i-1];const others=pick(ALLUNITS.filter(x=>x.dlg&&x!==u).flatMap(x=>x.dlg.filter(l=>l[0]==="B")),2);
+ return{type:"mc",prompt:`<span class="who">Khalid diz</span><br><span class="ar" style="font-size:24px">${esc(prev[1])}</span><br><span class="tr">${esc(prev[2])}</span><span class="en">${esc(prev[3])}</span><br><br>O que você responde?`,auto:prev[1],
+ opts:shuffle([line].concat(others)).map(o=>({html:`<span class="ar">${esc(o[1])}</span>`,reveal:o[2]+" / "+o[3],ok:o===line,say:o[1]})),why:`Resposta natural: «${line[1]}» (${line[2]}) = ${line[3]}`,item:[line[1],line[2],line[3],line[4]]}}
+/* alphabet */
+function qLetterSound(L,pool){const ds=pick(pool.filter(p=>p!==L),3);return{type:"mc",prompt:`Qual letra tem o som <b>“${esc(L.t)}”</b>?<br><span class="hint">${esc(L.s)}</span>`,
+ opts:shuffle([L].concat(ds)).map(o=>({html:`<span class="ar" style="font-size:38px">${o.c}</span>`,reveal:o.n+", som "+o.t,ok:o===L,say:o.c})),why:`${L.c} = ${L.n} (${L.t}). ${L.s}`,item:[L.c,L.t,L.n,L.n]}}
+function qLetterName(L,pool){const ds=pick(pool.filter(p=>p!==L),3);return{type:"mc",prompt:"Que letra é esta?",ar:L.c,auto:L.c,huge:true,
+ opts:shuffle([L].concat(ds)).map(o=>({html:`<b>${esc(o.n)}</b> <span class="mut">som “${esc(o.t)}”</span>`,ok:o===L})),why:`${L.c} = ${L.n}, som “${L.t}”. ${L.s}`,item:[L.c,L.t,L.n,L.n]}}
+function qForm(L){const f=forms(L),k=pick(["ini","med","fin"],1)[0];const keys=["iso","ini","med","fin"];
+ const uniq=[...new Set(keys.map(x=>f[x]))];return{type:"mc",prompt:`Qual é a forma <b>${POS[k].toLowerCase()}</b> de <span class="nk" style="font-size:30px">${L.c}</span> (${L.n})?`+(L.j?"":`<br><span class="hint">Lembre: ${L.c} não liga com a letra seguinte.</span>`),
+ opts:shuffle(uniq).map(o=>({html:`<span class="ar" style="font-size:40px">${o}</span>`,ok:o===f[k]})),why:`${POS[k]} de ${L.n}: «${f[k]}». O traço “ـ” mostra de que lado a letra se liga.`,item:[L.c,L.t,L.n,L.n]}}
+function qPosition(L){const f=forms(L),k=pick(L.j?["ini","med","fin"]:["med","fin"],1)[0];const ans=L.j?POS[k]:"Medial ou final";
+ const opts=L.j?["Inicial","Medial","Final","Isolada"]:["Medial ou final","Inicial","Isolada"];return{type:"mc",prompt:`Em que posição da palavra está esta forma de ${L.n}?`,ar:f[k],huge:true,
+ opts:shuffle(opts).map(o=>({html:o,ok:o===ans})),why:L.j?`Traço só à esquerda = início; dos dois lados = meio; só à direita = fim.`:`${L.c} não liga para a frente, então medial e final são iguais.`,item:[L.c,L.t,L.n,L.n]}}
+function qConnect(L){return{type:"mc",prompt:`A letra <span class="ar" style="font-size:30px">${L.c}</span> (${L.n}) se liga com a letra SEGUINTE?`,opts:[{html:"Sim",ok:!!L.j},{html:"Não",ok:!L.j}],
+ why:L.j?`${L.c} se liga dos dois lados.`:`${L.c} é uma das 6 letras (ا د ذ ر ز و) que NÃO ligam para a frente.`,item:[L.c,L.t,L.n,L.n]}}
+function qJoin(L,pool){const w=L.w,others=pick(pool.filter(p=>p!==L),2).map(o=>o.w);const sep=[...w[0]].join("  ");
+ return{type:"mc",prompt:`Junte as letras (leia da direita para a esquerda):<br><span class="ar" style="font-size:34px;letter-spacing:6px">${sep}</span>`,
+ opts:shuffle([w].concat(others)).map(o=>({html:`<span class="ar" style="font-size:30px">${o[0]}</span>`,reveal:o[1]+", "+o[2],ok:o===w,say:o[0]})),why:`${sep} → «${w[0]}» (${w[1]}) = ${w[2]}`,item:w}}
+
+function buildPractice(u){const qs=[];
+ if(u.group){const Ls=u.group.idx.map(i=>LETTERS[i]);
+  Ls.forEach(L=>{qs.push(qLetterName(L,LETTERS));qs.push(qForm(L))});
+  pick(Ls,2).forEach(L=>qs.push(qLetterSound(L,LETTERS)));pick(Ls,2).forEach(L=>qs.push(qPosition(L)));
+  qs.push(qConnect(pick(Ls,1)[0]));pick(Ls,2).forEach(L=>qs.push(qJoin(L,LETTERS)));return shuffle(qs).slice(0,12)}
+ if(u.level==="L0"){(L0_QUIZ[u.id]||[]).forEach(c=>qs.push(qCustom(c,u)));const v=vocabOf(u).filter(x=>x[0].length<12);pick(v,3).forEach(it=>qs.push(qMeaning(it,v.length>3?v:v.concat(UNITS[0].vocab))));return shuffle(qs)}
+ const pool=u.vocab.concat(u.notes.flatMap(n=>n[2]));
+ (u.quiz||[]).forEach(c=>qs.push(qCustom(c,u)));
+ pick(u.vocab,4).forEach(it=>qs.push(qMeaning(it,u.vocab)));
+ pick(u.vocab,3).forEach(it=>qs.push(qToAr(it,u.vocab)));
+ pick(u.vocab,2).forEach(it=>qs.push(qListen(it,u.vocab)));
+ const short=u.dlg.filter(l=>l[1].split(" ").length<=7);if(short.length)qs.push(qOrder(pick(short,1)[0]));
+ const bi=u.dlg.map((l,i)=>i).filter(i=>i>0&&u.dlg[i][0]==="B");if(bi.length)qs.push(qReply(u,pick(bi,1)[0]));
+ return shuffle(qs).slice(0,14)}
+function buildExam(lv){let qs=[];unitsOf(lv).forEach(u=>{const p=buildPractice(u);qs=qs.concat(pick(p,lv==="L0"?2:3))});return shuffle(qs).slice(0,20)}
+
+/* ================= TABS / VIEWS ================= */
+let tab="home";
+const TABS=[["home","Início","house"],["course","Trilha","route"],["write","Escrita","pen-line"],["stats","Progresso","chart-column"],["cert","Certificado","award"]];
+function renderTabs(){$("#tabs").innerHTML=TABS.map(([k,n,i])=>`<button class="${tab===k?"on":""}" data-tab="${k}" aria-current="${tab===k?"page":"false"}">${ic(i)}<span>${n}</span></button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;render();scrollTo(0,0)}});
+function hdr(){$("#hdrXpW").innerHTML=ic("star")+S.xp;$("#hdrStreakW").innerHTML=ic("flame")+S.streak;$("#hdrName").textContent=S.name;$("#hdrSpeed").innerHTML=(S.speed<1?ic("turtle")+"0.8x":ic("rabbit")+"1x")}
+$("#hdrSpeed").onclick=()=>{S.speed=S.speed<1?1:0.8;save();hdr()};
+function render(){renderTabs();hdr();({home:vHome,course:vCourse,write:vWrite,stats:vStats,cert:vCert})[tab]()}
+
+function eiOfDay(){const d=new Date();return EI_PHRASES[(d.getDate()+d.getMonth()*31)%EI_PHRASES.length]}
+function totalSteps(){return ALLUNITS.reduce((a,u)=>a+stepsOf(u).length,0)+LEVELS.length}
+function doneSteps(){return ALLUNITS.reduce((a,u)=>a+stepsOf(u).filter(([s])=>isDone(u,s)).length,0)+Object.keys(S.exams).length}
+
+function vHome(){const n=nextStep(),d=dayRec(),goal=15,p=Math.min(100,Math.round(d.min/goal*100));const first=S.name.split(" ")[0];
+ const pct=Math.round(doneSteps()/totalSteps()*100);
+ let ph=null,title="",sub="",btn="";
+ if(n&&n.exam){title=`Prova do nível ${esc(n.exam.name)}`;sub="20 questões. Com 70% você recebe o certificado do nível.";btn=`<button class="btn gold full" data-exam="${n.exam.id}">Começar a prova</button>`;ph=["مبروك","mabruuk","Parabéns! Você chegou à prova."]}
+ else if(n){const u=n.u;title=`${esc(u.title)}`;sub=`Próximo passo: ${n.n}`;btn=`<button class="btn gold full" data-open="${u.id}" data-step="${n.s}">Continuar a lição</button>`;
+  if(u.group)ph=[u.group.idx.map(i=>LETTERS[i].c).join(" "),u.group.idx.map(i=>LETTERS[i].n).join(", "),"Letras desta lição"];
+  else if(u.dlg)ph=[u.dlg[0][1],u.dlg[0][2],u.dlg[0][3]];else if(u.notes)ph=[u.notes[0][2][0][0],u.notes[0][2][0][1],u.notes[0][2][0][2]]}
+ else{title="Curso concluído";sub="Seu certificado de conclusão está pronto.";btn=`<button class="btn gold full" data-tab="cert">Ver certificado</button>`;ph=["ألف مبروك","alf mabruuk","Mil parabéns!"]}
+ $("#view").innerHTML=`
+ <p class="mut" style="margin:0">Olá, ${esc(first)}. <span class="ar">مرحبا</span></p>
+ <h1>Seu árabe dos Emirados</h1>
+ <div class="goal"><span class="hint" style="white-space:nowrap">Hoje ${Math.round(d.min)} de ${goal} min</span><div class="bar"><i style="width:${p}%"></i></div><span class="hint">Curso ${pct}%</span></div>
+ <div class="next">
+  <div class="phrase"><div class="row" style="align-items:flex-start"><div style="flex:1"><span class="ar">${esc(ph[0])}</span><div class="tr">${esc(ph[1])}</div><div class="pt">${esc(ph[2])}</div></div>${spkBtn(ph[0])}</div></div>
+  <div class="body"><h3>${title}</h3><p class="mut" style="margin:0 0 14px">${sub}</p>${btn}</div>
+ </div>
+ <div class="tip"><b>Para hoje</b><br>${esc(eiOfDay())}</div>
+ <div class="grid g2 sh">
+  <button class="card short" data-review="1"><span class="ico">${ic("repeat")}</span><div><b>Revisão rápida</b><span>${S.missed.length?S.missed.length+" palavras para reforçar":"Palavras aleatórias do curso"}</span></div></button>
+  <button class="card short" data-tab="write"><span class="ico">${ic("pen-line")}</span><div><b>Escrita</b><span>Formas das letras e traçado</span></div></button>
+  <button class="card short" data-key="1"><span class="ico">${ic("type")}</span><div><b>Ler a transliteração</b><span>O que significam 3, 7, kh e gh</span></div></button>
+  <button class="card short" data-tab="stats"><span class="ico">${ic("chart-column")}</span><div><b>Meu progresso</b><span>${S.streak} dia(s) seguidos, ${Math.round(S.mins)} min no total</span></div></button>
+ </div>
+ <h2>Como o curso funciona</h2>
+ <div class="card"><p style="margin-top:0">Quatro níveis, do alfabeto à conversa avançada, no árabe falado nos Emirados (khaleeji). Cada lição tem vocabulário, um diálogo em que você faz o papel do Carlos, exercícios e prática de fala com o microfone.</p>
+ <p style="margin-bottom:0" class="mut">As explicações são em português, com o inglês logo abaixo. Toque no alto-falante para ouvir qualquer palavra e use a tartaruga no topo para deixar a voz mais lenta. Cada nível aprovado gera um certificado.</p></div>`}
+
+function vCourse(){let h=`<h1>Trilha do curso</h1><p class="mut" style="margin-top:0">Cada lição libera a seguinte. No fim de cada nível há uma prova.</p>`;
+ LEVELS.forEach((l,li)=>{const us=unitsOf(l.id),dn=us.filter(unitDone).length;
+  h+=`<section class="lvl"><div class="lvl-h"><h2>${esc(l.name)}</h2><span class="pill">${l.tag}</span><span class="sp"></span><span class="hint">${dn} de ${us.length}</span></div>
+  <p class="mut" style="font-size:14.5px;margin:0">${esc(l.desc)}</p><div class="path">`;
+  us.forEach((u,i)=>{const un=unitUnlocked(u),dd=unitDone(u);
+   h+=`<button class="unit ${dd?"done":un?"open":"lock"}" ${un?`data-open="${u.id}"`:`disabled aria-disabled="true"`}>
+    <span class="num">${dd?ic("check"):un?i+1:ic("lock")}</span><span class="box"><b>${esc(u.title)}</b><span class="en">${esc(u.en)}</span>
+    <span class="mut" style="font-size:13.5px;display:block;margin-top:2px">${esc(u.goal||"")}</span>
+    <span class="steps">${stepsOf(u).map(([s,n])=>`<span class="${isDone(u,s)?"ok":""}">${isDone(u,s)?ic("check"):""}${n}</span>`).join("")}</span></span></button>`});
+  const ready=levelReady(l.id)||S.unlockAll,ex=S.exams[l.id];
+  h+=`<div class="unit exam"><span class="num">${ic("graduation-cap")}</span><span class="box row" style="align-items:center"><span style="flex:1"><b>Prova do nível ${esc(l.name)}</b>
+   <span class="mut" style="font-size:13.5px;display:block">${ex?`Aprovado com ${ex.score}% em ${fmtDate(ex.date)}. Certificado liberado.`:"20 questões, aprovação com 70%."}</span></span>
+   ${ready?`<button class="btn ${ex?"sec":"gold"}" data-exam="${l.id}">${ex?"Refazer":"Começar"}</button>`:ic("lock")}</span></div></div></section>`});
+ $("#view").innerHTML=h}
+
+/* ---------- write lab ---------- */
+let wSel=1,wWord=[];
+function vWrite(){const L=LETTERS[wSel],f=forms(L);
+ $("#view").innerHTML=`<h1>Escrita</h1>
+ <p class="dir">${ic("chevron-left")} O árabe se lê e se escreve da direita para a esquerda</p>
+ <p class="mut" style="margin-top:0">Toque numa letra para ver as quatro formas, ouvir o som e praticar o traçado.</p>
+ <div class="lgrid">${LETTERS.map((x,i)=>`<button class="${i===wSel?"on":""}" data-wl="${i}" aria-label="${x.n}">${x.c}</button>`).join("")}</div>
+ <div class="card" style="margin-top:14px">
+  <div class="row"><div class="nk" style="font-size:58px;line-height:1.3">${L.c}</div><div style="flex:1"><h3>${L.n}</h3><div class="tr">som “${esc(L.t)}”</div><div class="hint">${esc(L.s)}</div></div>${spkBtn(L.c)}</div>
+  <div class="forms" style="margin-top:12px;direction:rtl">${["iso","ini","med","fin"].map(k=>`<div><span class="nk">${f[k]}</span><small>${POS[k]}</small></div>`).join("")}</div>
+  ${L.j?"":`<div class="warn">${ic("lock")}<span>${L.c} não se liga à letra seguinte. A próxima letra recomeça na forma inicial.</span></div>`}
+  <div class="ex"><span class="ar" style="font-size:28px">${L.w[0]}</span><div style="flex:1"><span class="tr">${L.w[1]}</span> ${esc(L.w[2])}<span class="en">${esc(L.w[3])}</span></div>${spkBtn(L.w[0],"sm")}</div>
+ </div>
+ <h2>Trace a letra</h2>
+ <div class="card"><canvas class="trace" id="cv" width="600" height="600" aria-label="Área de traçado"></canvas>
+  <div class="row" style="justify-content:center"><button class="btn sec" id="cvClr">Limpar</button><button class="btn" id="cvChk">Verificar traçado</button></div><div id="cvFb" style="margin-top:10px"></div></div>
+ <h2>Veja as letras se ligando</h2>
+ <div class="card"><p class="hint" style="margin-top:0">Escolha uma letra na grade e toque em Adicionar. A primeira letra fica à direita, e o app mostra como elas se ligam numa palavra de verdade.</p>
+  <div class="row" style="justify-content:space-between"><span class="hint">Separadas</span><span class="nk" style="font-size:28px;letter-spacing:8px">${wWord.join(" ")||"—"}</span></div>
+  <div class="row" style="justify-content:space-between"><span class="hint">Ligadas</span><span class="nk" style="font-size:46px">${wWord.join("")||"—"}</span></div>
+  <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn sec" id="wAdd">Adicionar ${L.c}</button><button class="btn ghost" id="wBack">Apagar última</button><button class="btn ghost" id="wClr">Limpar</button><span class="sp"></span>${wWord.length?spkBtn(wWord.join(""),"sm"):""}</div></div>`;
+ document.querySelectorAll("[data-wl]").forEach(b=>b.onclick=()=>{wSel=+b.dataset.wl;say(LETTERS[wSel].c);vWrite()});
+ $("#wAdd").onclick=()=>{wWord.push(L.c);vWrite()};$("#wBack").onclick=()=>{wWord.pop();vWrite()};$("#wClr").onclick=()=>{wWord=[];vWrite()};
+ setupTrace($("#cv"),L.c,$("#cvFb"),$("#cvClr"),$("#cvChk"),ok=>{if(ok)addXp(2)})}
+function setupTrace(cv,glyph,fb,clr,chk,cb){const g=cv.getContext("2d"),W=cv.width;let drawing=false,pts=[],mask=null;
+ function base(){g.clearRect(0,0,W,W);g.fillStyle="#F6F8F6";g.fillRect(0,0,W,W);g.strokeStyle="#E1E6E2";g.lineWidth=2;g.beginPath();g.moveTo(0,W*.62);g.lineTo(W,W*.62);g.stroke();
+  g.font=`${W*.6}px Naskh, "Noto Naskh Arabic", serif`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#CFE0D7";g.fillText(glyph,W/2,W*.46);
+  g.fillStyle="#B9812A";g.font="600 24px Plex, sans-serif";g.textAlign="right";g.fillText("comece pela direita",W-24,40)}
+ const init=()=>{base();mask=g.getImageData(0,0,W,W).data};
+ (document.fonts&&document.fonts.load?document.fonts.load(`40px Naskh`).then(init,init):init());init();
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+ cv.onpointerdown=e=>{e.preventDefault();drawing=true;cv.setPointerCapture(e.pointerId);const p=pos(e);pts.push(p);g.beginPath();g.moveTo(...p)};
+ cv.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);pts.push(p);g.lineTo(...p);g.strokeStyle="#1F4E3D";g.lineWidth=W*.045;g.lineCap="round";g.lineJoin="round";g.stroke()};
+ cv.onpointerup=()=>drawing=false;
+ clr.onclick=()=>{pts=[];base();fb.innerHTML=""};
+ chk.onclick=()=>{if(pts.length<8){fb.innerHTML=`<div class="fb bad">Desenhe por cima da letra clarinha, começando pela direita.</div>`;return}
+  let inside=0;pts.forEach(([x,y])=>{let hit=false;for(let dx=-15;dx<=15&&!hit;dx+=5)for(let dy=-15;dy<=15&&!hit;dy+=5){const i=((Math.round(y+dy)*W)+Math.round(x+dx))*4;if(mask[i]!==undefined&&mask[i]<215&&mask[i+1]>215)hit=true}if(hit)inside++});
+  const r=inside/pts.length;const ok=r>=.5;sfx(ok);fb.innerHTML=ok?`<div class="fb ok">Muito bem. ${Math.round(r*100)}% do traço ficou dentro do modelo.</div>`:`<div class="fb bad">Quase: ${Math.round(r*100)}% do traço ficou dentro do modelo. Vá mais devagar, seguindo a forma clarinha.</div>`;cb&&cb(ok)}}
+
+/* ---------- stats ---------- */
+function fmtDate(s){if(!s)return"";const [y,m,d]=s.slice(0,10).split("-");return`${d}/${m}/${y}`}
+function dkey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function vStats(){const days=Object.values(S.days),ok=days.reduce((a,d)=>a+d.ok,0),bad=days.reduce((a,d)=>a+d.bad,0),acc=ok+bad?Math.round(ok/(ok+bad)*100):0;
+ const last=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5);const k=dkey(d);last.push([k,(S.days[k]||{}).min||0,d])}
+ const mx=Math.max(15,...last.map(x=>x[1]));const ud=ALLUNITS.filter(unitDone).length;
+ const hard=ALLUNITS.filter(u=>S.scores[u.id]&&S.scores[u.id].slice(-1)[0]<70),better=ALLUNITS.filter(u=>{const s=S.scores[u.id];return s&&s.length>1&&s[s.length-1]-s[0]>=15});
+ $("#view").innerHTML=`<h1>Progresso</h1><p class="mut" style="margin-top:0">${esc(S.name)}, estudando desde ${fmtDate(S.start)}.</p>
+ <div class="grid g2">
+  <div class="card kpi"><b>${S.streak}</b><span>dias seguidos</span></div><div class="card kpi"><b>${(S.mins/60).toFixed(1).replace(".",",")} h</b><span>de estudo registrado</span></div>
+  <div class="card kpi"><b>${acc}%</b><span>de acertos (${ok} de ${ok+bad})</span></div><div class="card kpi"><b>${ud} de ${ALLUNITS.length}</b><span>lições concluídas</span></div></div>
+ <h2>Minutos por dia nas últimas duas semanas</h2>
+ <div class="card"><div class="bars">${last.map(([k,m,d])=>`<div><i style="height:${Math.round(m/mx*90)}%" title="${Math.round(m)} min"></i><small>${d.getDate()}</small></div>`).join("")}</div>
+ <p class="hint" style="margin-bottom:0">Pouco, mas todo dia. A meta sugerida é de 15 minutos.</p></div>
+ <h2>Por nível</h2><div class="card">${LEVELS.map(l=>{const us=unitsOf(l.id),n=us.filter(unitDone).length;return`<div style="margin:6px 0 14px"><div class="row"><b style="flex:1;font-weight:600">${esc(l.name)}</b><span class="hint">${n} de ${us.length}${S.exams[l.id]?`, prova ${S.exams[l.id].score}%`:""}</span></div><div class="bar" style="margin-top:6px"><i style="width:${n/us.length*100}%"></i></div></div>`}).join("")}</div>
+ <h2>Dificuldades e evolução</h2><div class="card">
+  ${hard.length?`<b>Lições abaixo de 70%</b>${hard.map(u=>`<div class="list-row"><span style="flex:1">${esc(u.title)} <span class="hint">${S.scores[u.id].slice(-1)[0]}%</span></span><button class="btn sec" data-open="${u.id}" data-step="practice">Praticar</button></div>`).join("")}`:`<div class="row">${ic("circle-check")}<span>Nenhuma lição abaixo de 70% até agora.</span></div>`}
+  ${better.length?`<div style="margin-top:12px"><b>Melhorando</b><br>${better.map(u=>esc(u.title)+`: ${S.scores[u.id][0]}% para ${S.scores[u.id].slice(-1)[0]}%`).join("<br>")}</div>`:""}
+ </div>
+ <h2>Palavras para revisar</h2><div class="card">${S.missed.length?S.missed.slice(0,15).map(m=>`<div class="list-row"><span class="ar" style="font-size:22px">${esc(m[0])}</span><span class="tr">${esc(m[1])}</span><span style="flex:1">${esc(m[2])}</span>${spkBtn(m[0],"sm")}</div>`).join("")+`<button class="btn full" style="margin-top:10px" data-review="1">Revisar estas palavras</button>`:`<div class="mut">Nada pendente. As palavras que você errar aparecem aqui.</div>`}</div>
+ <h2>Configurações</h2><div class="card">
+  <label class="hint" for="nm">Nome no certificado</label><input type="text" id="nm" value="${esc(S.name)}" style="margin:6px 0 10px">
+  <div class="toggle"><div><b>Liberar todas as lições</b><div class="hint">Para quem já conhece o alfabeto ou quer navegar livremente.</div></div><button class="sw ${S.unlockAll?"on":""}" id="ula" role="switch" aria-checked="${S.unlockAll}"></button></div>
+  <div class="toggle"><div><b>Voz mais lenta</b><div class="hint">Reproduz o áudio a 0,8x.</div></div><button class="sw ${S.speed<1?"on":""}" id="slw" role="switch" aria-checked="${S.speed<1}"></button></div>
+  <div class="toggle"><div><b>Cópia de segurança</b><div class="hint">Baixa um arquivo com todo o progresso.</div></div><button class="btn sec" id="exp">${ic("download")}Baixar</button></div>
+ </div>`;
+ $("#nm").onchange=e=>{S.name=e.target.value.trim()||"Carlos Luz";save();hdr()};
+ $("#ula").onclick=()=>{S.unlockAll=!S.unlockAll;save();vStats()};$("#slw").onclick=()=>{S.speed=S.speed<1?1:0.8;save();hdr();vStats()};
+ $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="progresso-arabe-carlos.json";a.click()}}
+
+/* ---------- certificate ---------- */
+function certCode(){let h=0;const s=S.name+S.start+Object.values(S.exams).map(e=>e.date).join("");for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return"AE-"+h.toString(36).toUpperCase().padStart(7,"0")}
+function certHTML(kind,preview){const lv=LEVELS.find(l=>l.id===kind);const ex=lv?S.exams[lv.id]:null;
+ const title=lv?`Certificado do nível ${esc(lv.name)}`:"Certificado de conclusão";
+ const txt=lv?`concluiu o nível ${esc(lv.name)} (${esc(lv.tag)}) do curso Árabe dos Emirados, com ${ex.score}% de aproveitamento na prova final do nível.`:
+  `concluiu o curso Árabe dos Emirados, do zero ao avançado, com foco em conversação: alfabeto e escrita, nível básico, intermediário e avançado.`;
+ const date=preview?today():lv?ex.date:LEVELS.map(l=>S.exams[l.id].date).sort().pop();
+ return`<div class="cert"><div class="frame"><div class="sadu t"></div><div class="sadu b"></div>
+ <div class="cal">شهادة إتمام</div><h1>${title}</h1>
+ <div class="hint" style="margin-top:10px">Certificamos que</div><div class="nm">${esc(S.name)}</div>
+ <div class="txt">${txt}</div>
+ <div class="hint">Tempo de estudo registrado: ${(S.mins/60).toFixed(1).replace(".",",")} h, de ${fmtDate(S.start)} a ${fmtDate(date)}.</div>
+ <div class="sig"><div>Fabiana Luz<br>Organização do curso</div><div>${fmtDate(date)}<br>Data de emissão</div></div>
+ <div class="code">Código ${certCode()}. Emitido pelo aplicativo de estudos Árabe dos Emirados.</div></div></div>`}
+function vCert(){const all=LEVELS.every(l=>S.exams[l.id]),n=Object.keys(S.exams).length;
+ let h=`<h1>Certificados</h1><p class="mut" style="margin-top:0">Cada nível aprovado com 70% ou mais gera um certificado. Com os quatro níveis aprovados, você recebe o certificado de conclusão do curso.</p>`;
+ h+=`<div class="card" style="padding:10px"><div class="${all?"":"cert-lock"}">${certHTML("final",!all)}</div>
+  <div style="margin-top:10px">${all?`<button class="btn gold full" data-print="final">${ic("printer")}Salvar em PDF ou imprimir</button>`:`<p class="hint" style="text-align:center;margin:4px auto">Disponível quando os quatro níveis forem aprovados. Você tem ${n} de 4.</p>`}</div></div>`;
+ h+=`<h2>Certificados por nível</h2><div class="grid">`+LEVELS.map(l=>{const e=S.exams[l.id];return`<div class="card row"><span class="spk" style="background:${e?"var(--date-soft)":"#EEF1EE"};color:${e?"var(--date)":"var(--mut)"}">${ic(e?"award":"lock")}</span><div style="flex:1"><b>${esc(l.name)}</b><div class="hint">${e?`Aprovado com ${e.score}% em ${fmtDate(e.date)}`:"Faça a prova do nível na Trilha"}</div></div>${e?`<button class="btn sec" data-print="${l.id}">Abrir</button>`:""}</div>`}).join("")+`</div>`;
+ $("#view").innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-print]");if(!b)return;const k=b.dataset.print;
+ modal(`<div>${certHTML(k)}</div><div class="row" style="margin-top:12px"><button class="btn sec" data-close>Fechar</button><button class="btn gold" style="flex:1" id="doPrint">${ic("printer")}Salvar em PDF</button></div>`,true);
+ $("#doPrint").onclick=()=>{const pa=$("#printArea");pa.innerHTML=certHTML(k);pa.style.display="block";setTimeout(()=>{print();pa.style.display="none"},250)}});
+
+/* ================= MODAL ================= */
+function modal(html,wide){$("#modal").innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="card" style="${wide?"max-width:760px":""}">${html}</div></div>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))$("#modal").innerHTML=""});
+document.addEventListener("click",e=>{if(e.target.closest("[data-key]"))modal(`<h3>Como ler a transliteração</h3><p class="hint" style="margin-top:0">Números e letras representam sons que não existem em português.</p>${TRANSLIT_KEY.map(k=>`<div class="list-row"><b style="width:64px">${k[0]}</b><span class="ar" style="font-size:22px;width:70px">${k[1]}</span><span>${k[2]}</span></div>`).join("")}<button class="btn full" style="margin-top:12px" data-close>Fechar</button>`)});
+function celebrate(title,xp,extra){const ph=EI_PHRASES[S.eiIdx%EI_PHRASES.length];S.eiIdx++;save();
+ modal(`<div class="win"><div class="badge">${ic("trophy")}</div><h2 style="margin:4px 0">${title}</h2><span class="pill">+${xp} XP</span>${extra||""}</div>
+ <div class="quote"><b>Para você, ${esc(S.name.split(" ")[0])}</b>${esc(ph)}</div>
+ <button class="btn full" data-close>Continuar</button>`);sfx(true)}
+
+/* ================= LESSON PLAYER ================= */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){$("#modal").innerHTML="";openUnit(byId(b.dataset.open),b.dataset.step)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-exam]");if(b)startExam(b.dataset.exam)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-review]");if(b)startReview()});
+function closeOv(){$("#ov").innerHTML="";document.body.style.overflow="";render()}
+function shell(title,prog){$("#ov").innerHTML=`<div class="ov"><div class="ov-top"><button class="x" id="ovX" aria-label="Fechar lição">${ic("x")}</button><div style="flex:1"><div class="bar"><i id="ovBar" style="width:${prog||0}%"></i></div><div class="hint" style="margin-top:4px">${esc(title)}</div></div></div><div class="ov-body" id="ovB"></div><div class="ov-foot"><div class="in" id="ovF"></div></div></div>`;
+ document.body.style.overflow="hidden";$("#ovX").onclick=closeOv}
+function setBar(p){$("#ovBar").style.width=p+"%"}
+function openUnit(u,step){if(!u)return;if(!step){const s=stepsOf(u).find(([s])=>!isDone(u,s));step=s?s[0]:"learn"}
+ ({learn:runLearn,talk:runTalk,practice:runPractice,speak:runSpeak,write:runWriteStep})[step](u)}
+function finishStep(u,step,xp,extra){S.done[u.id]=S.done[u.id]||{};const first=!S.done[u.id][step];S.done[u.id][step]=today();const g=first?xp:Math.ceil(xp/3);addXp(g);closeOv();
+ const nm=stepsOf(u).find(s=>s[0]===step)[1];celebrate(unitDone(u)?`Lição concluída: ${esc(u.title)}`:`${nm} concluído`,g,extra)}
+const exRow=x=>`<div class="card vcard" style="margin-top:8px"><div style="flex:1"><div class="ar">${esc(x[0])}</div><div><span class="tr">${esc(x[1])}</span></div><div>${esc(x[2])}<span class="en">${esc(x[3])}</span></div></div>${spkBtn(x[0])}</div>`;
+
+function runLearn(u){shell(u.title+": aprender");let pages=[];
+ if(u.group){pages.push({tip:u.group});u.group.idx.forEach(i=>pages.push({L:LETTERS[i]}))}
+ else{if(u.vocab)for(let i=0;i<u.vocab.length;i+=5)pages.push({voc:u.vocab.slice(i,i+5)});(u.notes||[]).forEach(n=>pages.push({note:n}))}
+ let p=0;
+ function show(){setBar(p/pages.length*100);const pg=pages[p];let h="";
+  if(pg.tip)h=`<div class="q">${esc(u.title)}</div><div class="card"><p class="dir" style="margin-top:0">${ic("chevron-left")} da direita para a esquerda</p><div class="nk" style="font-size:52px;text-align:center;line-height:1.6">${pg.tip.idx.map(i=>LETTERS[i].c).join("  ")}</div><p>${esc(pg.tip.tip)}</p><p class="hint" style="margin-bottom:0">Seguimos a ordem do livro Alfabetização em Árabe: letras com formas parecidas são estudadas juntas.</p></div>`;
+  if(pg.L){const L=pg.L,f=forms(L);h=`<div class="row"><div class="huge-ar" style="font-size:96px">${L.c}</div><div style="flex:1"><h2 style="margin:0">${L.n}</h2><div class="tr">som “${esc(L.t)}”</div><div class="hint">${esc(L.s)}</div></div>${spkBtn(L.c)}</div>
+   <div class="forms" style="direction:rtl">${["iso","ini","med","fin"].map(k=>`<div><span class="nk">${f[k]}</span><small>${POS[k]}</small></div>`).join("")}</div>
+   ${L.j?"":`<div class="warn">${ic("lock")}<span>Não se liga à letra seguinte.</span></div>`}
+   <h3 style="margin-top:16px">Exemplo</h3>${exRow(L.w)}`;setTimeout(()=>say(L.c),250)}
+  if(pg.voc)h=`<div class="q">Vocabulário <span class="hint">parte ${p+1} de ${pages.filter(x=>x.voc).length}</span></div>${pg.voc.map(exRow).join("")}`;
+  if(pg.note){const n=pg.note;h=`<div class="q">${esc(n[0])}</div><div class="note">${esc(n[1])}</div>${n[2].map(exRow).join("")}`}
+  $("#ovB").innerHTML=(u.src&&p===0?`<span class="pill" style="margin-bottom:8px">${ic("book-open")} ${esc(u.src)}</span>`:"")+h;$("#ovB").scrollTop=0;
+  $("#ovF").innerHTML=`<div class="row">${p>0?`<button class="btn sec" id="pv">Voltar</button>`:""}<button class="btn full" id="nx">${p<pages.length-1?"Próximo":"Concluir"}</button></div>`;
+  if(p>0)$("#pv").onclick=()=>{p--;show()};$("#nx").onclick=()=>{if(p<pages.length-1){p++;show()}else finishStep(u,"learn",10)}}
+ show()}
+
+function runTalk(u){shell(u.title+": conversa");let i=0;const d=u.dlg;
+ const who=l=>l[0]==="B"?"Carlos (você)":"Khalid";
+ function readView(){setBar(10);$("#ovB").innerHTML=`<div class="q">Ouça o diálogo</div><p class="hint" style="margin-top:-8px">Você é o Carlos, nos balões verdes. Toque no alto-falante para ouvir cada fala.</p>`+
+  d.map(l=>`<div class="bub ${l[0]}"><div class="row"><span class="who" style="flex:1">${who(l)}</span>${spkBtn(l[1],"sm")}</div><span class="ar">${esc(l[1])}</span><span class="tr">${esc(l[2])}</span><div style="font-size:14.5px">${esc(l[3])}<span class="en">${esc(l[4])}</span></div></div>`).join("");
+  $("#ovF").innerHTML=`<button class="btn full" id="go">Fazer a conversa</button>`;$("#go").onclick=()=>{i=0;play()}}
+ let hist=[];
+ function play(){setBar(10+i/d.length*90);if(i>=d.length){finishStep(u,"talk",15);return}const l=d[i];
+  const H=hist.map(x=>`<div class="bub ${x[0]}"><span class="who">${x[0]==="B"?"Você":"Khalid"}</span><span class="ar">${esc(x[1])}</span><span class="tr">${esc(x[2])}</span></div>`).join("");
+  if(l[0]==="A"){$("#ovB").innerHTML=H+`<div class="bub A"><div class="row"><span class="who" style="flex:1">Khalid</span>${spkBtn(l[1],"sm")}</div><span class="ar">${esc(l[1])}</span><span class="tr">${esc(l[2])}</span><div style="font-size:14.5px">${esc(l[3])}</div></div>`;say(l[1]);
+   $("#ovF").innerHTML=`<button class="btn full" id="nx">Continuar</button>`;$("#nx").onclick=()=>{hist.push(l);i++;play()};scrollEnd();return}
+  const others=pick(ALLUNITS.filter(x=>x.dlg&&x!==u).flatMap(x=>x.dlg.filter(z=>z[0]==="B")),2);const opts=shuffle([l].concat(others));
+  $("#ovB").innerHTML=H+`<div class="q">Sua vez. O que você responde?</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="ar">${esc(o[1])}</span></button>`).join("")}</div><div id="fbx"></div>`;scrollEnd();
+  $("#ovF").innerHTML=`<button class="btn full" disabled>Escolha uma resposta</button>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k],ok=o===l;sfx(ok);track(ok,[l[1],l[2],l[3],l[4],u.id]);
+   document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.k]===l)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+   $("#fbx").innerHTML=`<div class="fb ${ok?"ok":"bad"}" style="margin-top:10px">${ok?"Isso. ":"A resposta natural aqui é: "}<span class="ar" style="font-size:20px">${esc(l[1])}</span> <span class="tr">${esc(l[2])}</span>, ${esc(l[3])}</div>`;say(l[1]);
+   $("#ovF").innerHTML=`<button class="btn full" id="nx">Continuar</button>`;$("#nx").onclick=()=>{hist.push(l);i++;play()};scrollEnd()})}
+ function scrollEnd(){setTimeout(()=>{const b=$("#ovB");b.scrollTop=b.scrollHeight},50)}
+ readView()}
+
+function runQuiz(qs,title,onEnd){shell(title);let i=0,ok=0;const wrong=[];
+ function show(){setBar(i/qs.length*100);if(i>=qs.length){onEnd(Math.round(ok/qs.length*100),wrong);return}const q=qs[i];let sel=null;
+  let h=`<div class="hint">Questão ${i+1} de ${qs.length}</div><div class="q">${q.prompt}</div>`;
+  if(q.listen)h+=`<div style="text-align:center;margin:10px 0 18px"><button class="spk xl" data-say="${esc(q.listen)}" aria-label="Ouvir de novo">${ic("volume-2")}</button></div>`;
+  if(q.ar&&!q.listen)h+=`<div class="${q.huge?"huge-ar":"big-ar"}">${esc(q.ar)}</div><div style="text-align:center">${q.tr?`<span class="tr">${esc(q.tr)}</span> `:""}${spkBtn(q.ar,"sm")}</div><div style="height:12px"></div>`;
+  if(q.type==="mc")h+=`<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.html}<div class="rv hint" style="display:none">${esc(o.reveal||"")}</div></button>`).join("")}</div>`;
+  if(q.type==="order"){q.picked=[];q.pool=shuffle(q.words.map((w,k)=>({w,k})));h+=`<div class="tiles ans" id="ans"></div><div class="tiles" id="pool"></div>`}
+  $("#ovB").innerHTML=h+`<div id="fbx"></div>`;$("#ovB").scrollTop=0;
+  if(q.auto)setTimeout(()=>say(q.auto),300);
+  const foot=()=>{$("#ovF").innerHTML=`<button class="btn full" id="chk" ${sel===null&&!(q.type==="order"&&q.picked.length)?"disabled":""}>Verificar</button>`;$("#chk").onclick=check};
+  if(q.type==="mc")document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.k;const s=q.opts[sel].say;if(s)say(s);foot()});
+  if(q.type==="order"){const draw=()=>{$("#ans").innerHTML=q.picked.map((t,k)=>`<button class="tile" data-a="${k}">${esc(t.w)}</button>`).join("");$("#pool").innerHTML=q.pool.map((t,k)=>`<button class="tile" data-p="${k}">${esc(t.w)}</button>`).join("");
+    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{q.picked.push(q.pool.splice(+b.dataset.p,1)[0]);draw();foot()});
+    document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{q.pool.push(q.picked.splice(+b.dataset.a,1)[0]);draw();foot()})};draw()}
+  foot();
+  function check(){let good;if(q.type==="mc"){good=q.opts[sel].ok;document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;b.querySelector(".rv").style.display=q.opts[k].reveal?"block":"none";if(q.opts[k].ok)b.classList.add("right");else if(k===sel)b.classList.add("wrong")})}
+   else{good=q.picked.map(t=>t.w).join(" ")===q.answer;document.querySelectorAll(".tile").forEach(b=>b.disabled=true)}
+   sfx(good);if(good)ok++;else wrong.push(q);track(good,q.item);
+   $("#fbx").innerHTML=`<div class="fb ${good?"ok":"bad"}" style="margin-top:12px"><b>${good?ic("circle-check")+pick(["Muito bem","Isso mesmo","Perfeito","Exato"],1)[0]:ic("lightbulb")+"Por quê"}</b><br>${q.why}${q.item&&q.item[0]&&/[؀-ۿ]/.test(q.item[0])?` ${spkBtn(q.item[0],"sm")}`:""}</div>`;
+   if(q.item&&q.item[0]&&/[؀-ۿ]/.test(q.item[0]))say(q.item[0]);
+   $("#ovF").innerHTML=`<button class="btn full ${good?"":"gold"}" id="nx">Continuar</button>`;$("#nx").onclick=()=>{i++;show()};setTimeout(()=>{const b=$("#ovB");b.scrollTop=b.scrollHeight},60)}}
+ show()}
+function runPractice(u){runQuiz(buildPractice(u),u.title+": prática",(sc)=>{(S.scores[u.id]=S.scores[u.id]||[]).push(sc);save();
+ if(sc>=60)finishStep(u,"practice",20,`<p>Você acertou ${sc}%.</p>`);
+ else{closeOv();modal(`<div class="win"><div class="badge">${ic("target")}</div><h2 style="margin:4px 0">${sc}% desta vez</h2><p>Para liberar a próxima lição, acerte 60% ou mais. Cada erro corrigido grava melhor no cérebro.</p></div><div class="quote"><b>Lembre</b>${esc(EI_PHRASES[3])}</div><div class="row"><button class="btn sec" data-close>Depois</button><button class="btn" style="flex:1" data-open="${u.id}" data-step="practice">Tentar de novo</button></div>`)}})}
+function startExam(lv){const l=LEVELS.find(x=>x.id===lv);runQuiz(buildExam(lv),"Prova do nível "+l.name,(sc)=>{closeOv();
+ if(sc>=70){const prev=S.exams[lv];if(!prev||sc>prev.score)S.exams[lv]={score:sc,date:today()};const g=prev?10:50;addXp(g);save();
+  celebrate(`Aprovado no nível ${esc(l.name)}`,g,`<p>Nota ${sc}%. O certificado do nível está na aba Certificado.</p>`)}
+ else modal(`<div class="win"><div class="badge">${ic("book-open")}</div><h2 style="margin:4px 0">${sc}%, quase lá</h2><p>A aprovação é com 70%. Revise as lições do nível e as palavras da aba Progresso, durma bem e tente de novo amanhã: o sono consolida o que você estudou.</p></div><button class="btn full" data-close>Entendi</button>`)})}
+function startReview(){const all=UNITS.flatMap(u=>u.vocab);const pool=S.missed.length>=4?S.missed.map(m=>m.slice(0,4)):pick(all,12);
+ const qs=pick(pool,Math.min(10,pool.length)).map((it,k)=>k%3===0?qListen(it,all):k%3===1?qToAr(it,all):qMeaning(it,all));
+ runQuiz(qs,"Revisão rápida",sc=>{addXp(8);closeOv();celebrate(`Revisão feita: ${sc}%`,8)})}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i].concat(Array(n).fill(0)));for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function sim(a,b){a=norm(a).replace(/ /g,"");b=norm(b).replace(/ /g,"");if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.length)}
+function runSpeak(u){shell(u.title+": falar");const lines=u.dlg.filter(l=>l[0]==="B").slice(0,4);let i=0;
+ function show(){setBar(i/lines.length*100);if(i>=lines.length){finishStep(u,"speak",15,`<p>Você praticou ${lines.length} falas em voz alta.</p>`);return}const l=lines[i];
+  $("#ovB").innerHTML=`<div class="hint">Fala ${i+1} de ${lines.length}</div><div class="q">Ouça e repita em voz alta</div>
+   <div class="card" style="text-align:center"><div class="big-ar" style="font-size:34px">${esc(l[1])}</div><div class="tr">${esc(l[2])}</div><div>${esc(l[3])}<span class="en">${esc(l[4])}</span></div><div style="margin-top:10px">${spkBtn(l[1])}</div></div>
+   <button class="mic" id="mic" aria-label="Falar">${ic("mic")}</button><div id="fbx" style="text-align:center" class="hint">${SR?"Toque no microfone e fale a frase.":"Este navegador não reconhece voz. Ouça, repita em voz alta e toque em Já falei."}</div>`;say(l[1]);
+  $("#ovF").innerHTML=`<div class="row"><button class="btn sec" id="skip">Pular</button><button class="btn full" id="nx">${SR?"Continuar":"Já falei"}</button></div>`;
+  $("#skip").onclick=()=>{i++;show()};$("#nx").onclick=()=>{i++;show()};
+  $("#mic").onclick=()=>{if(!SR){say(l[1]);return}const r=new SR();r.lang="ar-AE";r.interimResults=false;r.maxAlternatives=5;const m=$("#mic");m.classList.add("rec");
+   r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);const best=Math.max(...alts.map(a=>sim(a,l[1])));const okk=best>=.55;sfx(okk);track(okk,[l[1],l[2],l[3],l[4],u.id]);
+    $("#fbx").innerHTML=`<div class="fb ${okk?"ok":"bad"}">${okk?`Muito bem. Entendi <span class="ar">${esc(alts[0])}</span> (${Math.round(best*100)}% parecido).`:`Entendi <span class="ar">${esc(alts[0]||"…")}</span> (${Math.round(best*100)}%). Tente de novo, devagar, imitando a voz.`}</div>`};
+   r.onerror=()=>{$("#fbx").innerHTML=`<div class="fb bad">Não consegui ouvir. Permita o uso do microfone e tente de novo.</div>`};r.onend=()=>m.classList.remove("rec");r.start()}}
+ show()}
+
+function runWriteStep(u){shell(u.title+": escrever");const Ls=u.group.idx.map(i=>LETTERS[i]);let i=0;
+ function show(){setBar(i/Ls.length*100);if(i>=Ls.length){finishStep(u,"write",12,`<p>Escreva também num caderno: a mão ajuda a memória.</p>`);return}const L=Ls[i];
+  $("#ovB").innerHTML=`<div class="q">Trace a letra ${L.n} <span class="nk" style="font-size:30px">${L.c}</span></div><canvas class="trace" id="cv" width="600" height="600"></canvas><div id="fbx"></div>`;
+  $("#ovF").innerHTML=`<div class="row"><button class="btn sec" id="clr">Limpar</button><button class="btn" id="chk">Verificar</button><button class="btn ghost" id="nx">Próxima letra</button></div>`;
+  setupTrace($("#cv"),L.c,$("#fbx"),$("#clr"),$("#chk"),()=>{});$("#nx").onclick=()=>{i++;show()};say(L.c)}
+ show()}
+
+/* ================= BOOT ================= */
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
