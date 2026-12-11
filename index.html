@@ -1001,6 +1001,7 @@ const KEY="arabe-emirados-carlos-v1";
 const DEF={name:"Carlos Luz",xp:0,streak:0,lastDay:"",days:{},done:{},exams:{},certs:{},missed:[],scores:{},speed:0.8,unlockAll:false,start:new Date().toISOString().slice(0,10),eiIdx:0,mins:0,srs:null,remind:"20:00"};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function dayRec(){const t=today();S.days[t]=S.days[t]||{min:0,ok:0,bad:0,xp:0};return S.days[t]}
 function touchStreak(){const t=today();if(S.lastDay===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.toISOString().slice(0,10);
@@ -1275,11 +1276,14 @@ function vStats(){const days=Object.values(S.days),ok=days.reduce((a,d)=>a+d.ok,
   <div class="toggle"><div><b>Liberar todas as lições</b><div class="hint">Para quem já conhece o alfabeto ou quer navegar livremente.</div></div><button class="sw ${S.unlockAll?"on":""}" id="ula" role="switch" aria-checked="${S.unlockAll}"></button></div>
   <div class="toggle"><div><b>Voz mais lenta</b><div class="hint">Reproduz o áudio a 0,8x.</div></div><button class="sw ${S.speed<1?"on":""}" id="slw" role="switch" aria-checked="${S.speed<1}"></button></div>
   <div class="toggle"><div><b>Lembrete diário</b><div class="hint">${S.remindSet?"Criado para as "+esc(S.remind)+". Pode criar de novo se quiser mudar a hora.":"Um aviso no celular todo dia."}</div></div><button class="btn sec" data-remind="1">${ic("bell")}${S.remindSet?"Mudar":"Criar"}</button></div>
-  <div class="toggle"><div><b>Cópia de segurança</b><div class="hint">Baixa um arquivo com todo o progresso.</div></div><button class="btn sec" id="exp">${ic("download")}Baixar</button></div>
+  <div class="toggle"><div><b>Cópia de segurança</b><div class="hint">Baixa um arquivo com todo o progresso.</div></div><div class="row" style="gap:6px"><button class="btn sec" id="exp">${ic("download")}Baixar</button><label class="btn sec" style="cursor:pointer">${ic("repeat")}Restaurar<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
  </div>`;
  $("#nm").onchange=e=>{S.name=e.target.value.trim()||"Carlos Luz";save();hdr()};
  $("#ula").onclick=()=>{S.unlockAll=!S.unlockAll;save();vStats()};$("#slw").onclick=()=>{S.speed=S.speed<1?1:0.8;save();hdr();vStats()};
- $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="progresso-arabe-carlos.json";a.click()}}
+ $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="progresso-arabe-carlos.json";a.click()};
+ $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(x){d=null}
+  if(!d||typeof d!=="object"||!d.done||!d.days){modal(`<p>Este arquivo não é uma cópia do progresso do curso.</p><button class="btn full" data-close>Fechar</button>`);return}
+  S=Object.assign({},DEF,d);if(!S.srs)S.srs={};save();render();modal(`<p>Progresso restaurado: ${Object.keys(S.done).length} lições e ${Object.keys(S.exams).length} prova(s).</p><button class="btn full" data-close>Fechar</button>`)})}}
 
 /* ---------- certificate ---------- */
 function certCode(){let h=0;const s=S.name+S.start+Object.values(S.exams).map(e=>e.date).join("");for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return"AE-"+h.toString(36).toUpperCase().padStart(7,"0")}
@@ -1521,7 +1525,7 @@ function startTalk(){shell("Conversar com o Khalid");setBar(100);
   <div class="tip"><b>Como usar</b><br>Use fone de ouvido. Toque em Começar conversa e permita o microfone. Responda curto, do seu jeito. Para terminar, diga <span class="ar">يلا باي</span> (yalla bye): ele faz um resumo do que treinar.</div>
   <p class="hint">Precisa de internet. Cada minuto de conversa usa créditos da conta ElevenLabs.</p>
   <div id="cv" style="min-height:420px;position:relative"></div>`;
- $("#ovF").innerHTML=`<button class="btn sec full" id="endT">Voltar</button>`;$("#endT").onclick=()=>{addXp(5);closeOv()};
+ $("#ovF").innerHTML="";addXp(5);
  const put=()=>{$("#cv").innerHTML=`<elevenlabs-convai agent-id="${KHALID}" variant="full"></elevenlabs-convai>`};
  if(customElements.get("elevenlabs-convai"))put();else{const s=document.createElement("script");s.type="module";s.src="vendor/convai-widget.js";s.onload=put;
   s.onerror=()=>{$("#cv").innerHTML=`<div class="fb bad">Sem conexão. A conversa precisa de internet.</div>`};document.head.appendChild(s)}}
