@@ -1599,7 +1599,7 @@ function certHTML(kind,preview){const lv=LEVELS.find(l=>l.id===kind);const ex=lv
  <div class="hint" style="margin-top:12px">Este certificado reconhece o esforço de</div><div class="nm">${esc(S.name)}</div>
  <div class="txt">${txt}</div>
  <div class="hint">Tempo de estudo registrado: ${(S.mins/60).toFixed(1).replace(".",",")} h, de ${fmtDate(S.start)} a ${fmtDate(date)}.</div>
- <div class="sig"><div>Claude, tutor de IA<br>Emitido por</div><div>${fmtDate(date)}<br>Data de emissão</div></div>
+ <div class="sig"><div>Árabe Learning<br>Emitido por</div><div>${fmtDate(date)}<br>Data de emissão</div></div>
  <div class="code">Código ${certCode()}. Reconhece o esforço do aluno no aplicativo de estudos Árabe dos Emirados. Não é uma certificação oficial de idioma.</div></div></div>`}
 function vCert(){const all=LEVELS.every(l=>S.exams[l.id]),n=Object.keys(S.exams).length;
  let h=`<h1>Certificados</h1><p class="mut" style="margin-top:0">Cada nível aprovado com 70% ou mais gera um certificado. Com os quatro níveis aprovados, você recebe o certificado de conclusão do curso.</p>`;
