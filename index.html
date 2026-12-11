@@ -1590,17 +1590,17 @@ function vStats(){const days=Object.values(S.days),ok=days.reduce((a,d)=>a+d.ok,
 /* ---------- certificate ---------- */
 function certCode(){let h=0;const s=S.name+S.start+Object.values(S.exams).map(e=>e.date).join("");for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return"AE-"+h.toString(36).toUpperCase().padStart(7,"0")}
 function certHTML(kind,preview){const lv=LEVELS.find(l=>l.id===kind);const ex=lv?S.exams[lv.id]:null;
- const title=lv?`Certificado do nível ${esc(lv.name)}`:"Certificado de conclusão";
+ const title=lv?`Certificado de dedicação · nível ${esc(lv.name)}`:"Certificado de dedicação";
  const txt=lv?`concluiu o nível ${esc(lv.name)} (${esc(lv.tag)}) do curso Árabe dos Emirados, com ${ex.score}% de aproveitamento na prova final do nível.`:
   `concluiu o curso Árabe dos Emirados, do zero ao avançado, com foco em conversação: alfabeto e escrita, nível básico, intermediário e avançado.`;
  const date=preview?today():lv?ex.date:LEVELS.map(l=>S.exams[l.id].date).sort().pop();
  return`<div class="cert"><div class="frame"><div class="sadu t"></div><div class="sadu b"></div>
- <div class="cal">شهادة إتمام</div><h1>${title}</h1>
- <div class="hint" style="margin-top:12px">Certificamos que</div><div class="nm">${esc(S.name)}</div>
+ <div class="cal">شهادة تقدير</div><h1>${title}</h1>
+ <div class="hint" style="margin-top:12px">Este certificado reconhece o esforço de</div><div class="nm">${esc(S.name)}</div>
  <div class="txt">${txt}</div>
  <div class="hint">Tempo de estudo registrado: ${(S.mins/60).toFixed(1).replace(".",",")} h, de ${fmtDate(S.start)} a ${fmtDate(date)}.</div>
- <div class="sig"><div>Fabiana Luz<br>Organização do curso</div><div>${fmtDate(date)}<br>Data de emissão</div></div>
- <div class="code">Código ${certCode()}. Emitido pelo aplicativo de estudos Árabe dos Emirados.</div></div></div>`}
+ <div class="sig"><div>Claude, tutor de IA<br>Emitido por</div><div>${fmtDate(date)}<br>Data de emissão</div></div>
+ <div class="code">Código ${certCode()}. Reconhece o esforço do aluno no aplicativo de estudos Árabe dos Emirados. Não é uma certificação oficial de idioma.</div></div></div>`}
 function vCert(){const all=LEVELS.every(l=>S.exams[l.id]),n=Object.keys(S.exams).length;
  let h=`<h1>Certificados</h1><p class="mut" style="margin-top:0">Cada nível aprovado com 70% ou mais gera um certificado. Com os quatro níveis aprovados, você recebe o certificado de conclusão do curso.</p>`;
  h+=`<div class="card" style="padding:12px"><div class="${all?"":"cert-lock"}">${certHTML("final",!all)}</div>
